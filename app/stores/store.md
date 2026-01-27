@@ -1,1 +1,0 @@
-# State management (Zustand/Redux)
