@@ -35,12 +35,31 @@ export const getLoadingGudangFormOptions = async (): Promise<LoadingGudangFormOp
 /**
  * Submit entry gudang form data
  */
-export interface LoadingGudangSubmitData {
-   purchaseOrder: string;
+
+export interface ScannedItem{
+  noInduk: string;
+  tipeMotor: string;
+  warna: string;
+  noRangka: string;
+  noMesin: string;
+}
+
+export interface LoadingGudangItem {
+  purchaseOrder: string;
   noContainer: string;
   noSeal: string;
   noKendaraanAngkut: string;
   loadingPhoto: string | null;
+  noShipment: string;
+  totalItems: string;
+  items: ScannedItem[];
+}
+
+export interface LoadingGudangSubmitData {
+data:{
+    // suratJalan: string;
+    items: LoadingGudangItem[];
+  }
 }
 
 export const submitLoadingGudang = async (data: LoadingGudangSubmitData): Promise<any> => {

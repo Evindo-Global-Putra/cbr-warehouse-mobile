@@ -1,11 +1,14 @@
 import { AlertModal } from "@/components/AlertModal";
 import { SelectionModal } from "@/components/SelectionModal";
 import { SuccessModal } from "@/components/SuccessModal";
-import { Ionicons } from "@expo/vector-icons";
+import { useSubmitSuratJalan, useSuratJalanFormOptions } from "@/hooks/useSuratJalan";
 import DateTimePicker from '@react-native-community/datetimepicker';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from "expo-router";
+import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useState } from "react";
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -33,6 +36,10 @@ export default function SuratJalanScreen() {
   // Bottom Sheet Selection State
   const [activePicker, setActivePicker] = useState<string | null>(null);
 
+  // Fetch form options from API with fallback to default data
+  const { data: formOptions, isLoading: isOptionsLoading } = useSuratJalanFormOptions();
+  const submitMutation = useSubmitSuratJalan();
+
   // Alert Modal State
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertTitle, setAlertTitle] = useState("");
@@ -49,9 +56,11 @@ export default function SuratJalanScreen() {
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
 
-    if (!formData.receiverName.trim()) newErrors.receiverName = "Receiver name is required";
-    if (!formData.driver.trim()) newErrors.driver = "Driver is required";
-    if (!formData.vehicle.trim()) newErrors.vehicle = "Vehicle is required";
+    if (!formData.receiverName.trim()) newErrors.receiverName = "Nama penerima diperlukan";
+    if (!formData.driver.trim()) newErrors.driver = "Nama pengemudi diperlukan";
+    if (!formData.vehicle.trim()) newErrors.vehicle = "Nomor kendaraan diperlukan";
+    if (!formData.suratJalanNo.trim()) newErrors.suratJalanNo = "Nomor surat jalan diperlukan";
+    if (!formData.date.trim()) newErrors.date = "Tanggal diperlukan";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -60,20 +69,22 @@ export default function SuratJalanScreen() {
   const handleSubmit = async () => {
     if (!validateForm()) {
       showAlert(
-        "Validation Error",
-        "Please fill in all required fields correctly",
-        "error"
+        "Kesalahan",
+        "Mohon lengkapi semua kolom yang wajib diisi",
+        "warning"
       );
       return;
     }
 
-    // Mock API Call
-    console.log("Submitting Surat Jalan:", formData);
-    
-    // Simulate delay
-    setTimeout(() => {
-        setShowSuccessModal(true);
-    }, 1000);
+    submitMutation.mutate(formData, {
+        onSuccess: () => {
+            setShowSuccessModal(true);
+        },
+        onError: (error) => {
+            showAlert("Error", "Gagal mengirim surat jalan. Silakan coba lagi.", "error");
+            console.error("Submit error:", error);
+        }
+    });
   };
 
   const handleSuccessClose = () => {
@@ -124,26 +135,23 @@ export default function SuratJalanScreen() {
     );
   }, [formData, errors]);
 
-  // Constants for dropdowns
-  const DRIVERS = ["Budi Santoso", "Ahmad Hidayat", "Joko Widodo", "Rudi Hartono"];
-  const VEHICLES = ["B 1234 XYZ", "D 5678 ABC", "L 9012 DEF", "F 3456 GHI"];
-  const SURAT_JALAN_OPTIONS = ["SJ-100001", "SJ-100002", "SJ-100003", "SJ-100004", "SJ-100005"];
-
   // Helper to get options based on active picker
   const getModalOptions = () => {
+    if (!formOptions) return [];
+
     switch (activePicker) {
-      case "driver": return DRIVERS;
-      case "vehicle": return VEHICLES;
-      case "suratJalanNo": return SURAT_JALAN_OPTIONS;
+      case "driver": return formOptions.driver.map((item: any) => item.name);
+      case "vehicle": return formOptions.vehicle.map((item: any) => item.name);
+      case "suratJalanNo": return formOptions.suratJalan.map((item: any) => item.name);
       default: return [];
     }
   };
 
   const getModalTitle = () => {
     switch (activePicker) {
-      case "driver": return "Select Driver";
-      case "vehicle": return "Select Vehicle";
-      case "suratJalanNo": return "Select Surat Jalan No";
+      case "driver": return "Pilih Pengemudi";
+      case "vehicle": return "Pilih Kendaraan";
+      case "suratJalanNo": return "Pilih Nomor Surat Jalan";
       default: return "";
     }
   };
@@ -164,37 +172,43 @@ export default function SuratJalanScreen() {
     }
   };
 
-  // Helper to render selection input (looks like TextInput but opens modal)
-  const renderSelectionInput = (
-    label: string,
-    key: keyof typeof formData,
-    placeholder: string = "Select option"
-  ) => {
-    return (
-      <View className="mb-4">
-        <Text className="text-gray-700 text-sm font-medium mb-2">
-          {label} <Text className="text-red-500">*</Text>
-        </Text>
-        <TouchableOpacity
-          onPress={() => setActivePicker(key as string)}
-          className={`flex-row justify-between items-center border ${
-            errors[key] ? "border-red-500" : "border-gray-300"
-          } rounded-xl px-4 py-3 bg-white`}
-        >
-          <Text className={`${formData[key] ? "text-gray-900" : "text-gray-400"}`}>
-            {formData[key] || placeholder}
-          </Text>
-          <Ionicons name="chevron-down" size={20} color="#9CA3AF" />
-        </TouchableOpacity>
-        {errors[key] && (
-          <Text className="text-red-500 text-xs mt-1">{errors[key]}</Text>
-        )}
-      </View>
-    );
+  const navBack = () => {
+    router.back();
   };
 
+
+  // Helper to render selection input (looks like TextInput but opens modal)
+  // const renderSelectionInput = (
+  //   label: string,
+  //   key: keyof typeof formData,
+  //   placeholder: string = "Select option"
+  // ) => {
+  //   return (
+  //     <View className="mb-4">
+  //       <Text className="text-gray-700 text-sm font-medium mb-2">
+  //         {label} <Text className="text-red-500">*</Text>
+  //       </Text>
+  //       <TouchableOpacity
+  //         onPress={() => setActivePicker(key as string)}
+  //         className={`flex-row justify-between items-center border ${
+  //           errors[key] ? "border-red-500" : "border-gray-300"
+  //         } rounded-xl px-4 py-3 bg-white`}
+  //       >
+  //         <Text className={`${formData[key] ? "text-gray-900" : "text-gray-400"}`}>
+  //           {formData[key] || placeholder}
+  //         </Text>
+  //         <Ionicons name="chevron-down" size={20} color="#9CA3AF" />
+  //       </TouchableOpacity>
+  //       {errors[key] && (
+  //         <Text className="text-red-500 text-xs mt-1">{errors[key]}</Text>
+  //       )}
+  //     </View>
+  //   );
+  // };
+
   return (
-    <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
+    <View className="flex-1 bg-white">
+      <StatusBar style="light" />
       <SuccessModal
         visible={showSuccessModal}
         message="Surat Jalan created successfully!"
@@ -209,20 +223,31 @@ export default function SuratJalanScreen() {
       />
       
       {/* Header */}
-      <View className="bg-white px-5 py-4 shadow-sm">
-        <View className="flex-row items-center">
-          <TouchableOpacity
-            onPress={() => router.back()}
-            className="mr-3 w-10 h-10 items-center justify-center"
-          >
-            <Ionicons name="arrow-back" size={24} color="#1F2937" />
-          </TouchableOpacity>
-          <Text className="text-2xl font-bold text-gray-900">
-            Form Surat Jalan
-          </Text>
-        </View>
-      </View>
+      <LinearGradient
+        colors={['#1E57E2', '#18367F']}
+        className="pb-5 rounded-b-[20px]"
+      >
+        <SafeAreaView edges={['top']} className="px-4 pt-5">
+            <View className="flex-row items-center justify-center relative min-h-[44px]">
+                {/* <TouchableOpacity
+                    onPress={() => router.back()}
+                    className="absolute left-0 z-10 w-10 h-10 items-center justify-center"
+                >
+                    <Ionicons name="arrow-back" size={24} color="white" />
+                </TouchableOpacity> */}
+                <Text className="text-white text-xl font-bold text-center">
+                    Form Surat Jalan
+                </Text>
+            </View>
+        </SafeAreaView>
+      </LinearGradient>
 
+      {isOptionsLoading ? (
+         <View className="flex-1 items-center justify-center bg-gray-50">
+            <Text className="text-sm text-gray-900 mb-2 font-bold">Loading Data...</Text>
+            <ActivityIndicator size="large" color="#1E57E2" />
+        </View>
+      ) : (
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1"
@@ -230,19 +255,19 @@ export default function SuratJalanScreen() {
       >
         <ScrollView
           className="flex-1 px-5 py-6"
-          contentContainerStyle={{ paddingBottom: 100 }}
+          contentContainerStyle={{ paddingBottom: 300 }}
           keyboardShouldPersistTaps="handled"
         >
           {/* Document Info */}
-          <View className="bg-white rounded-xl p-4 mb-4 shadow-sm">
+          <View className="bg-white rounded-xl">
              <Text className="text-lg font-bold text-gray-900 mb-4">
-              Document Info
+              Informasi Dokumen
             </Text>
-            {renderSelectionInput("Surat Jalan No", "suratJalanNo", "Select Surat Jalan No")}
+            {renderInput("Nomor Surat Jalan", "suratJalanNo", "Masukan nomor surat jalan")}
             
             <TouchableOpacity onPress={() => setShowDatePicker(true)}>
              <View pointerEvents="none">
-               {renderInput("Date", "date", "", { editable: false })}
+               {renderInput("Tanggal", "date", "", { editable: true })}
              </View>
             </TouchableOpacity>
 
@@ -257,37 +282,52 @@ export default function SuratJalanScreen() {
           </View>
 
           {/* Logistics Info */}
-          <View className="bg-white rounded-xl p-4 mb-4 shadow-sm">
+          <View className="bg-white rounded-xl pt-0">
             <Text className="text-lg font-bold text-gray-900 mb-4">
-              Logistics
+              Logistik
             </Text>
-            {renderSelectionInput("Driver", "driver", "Select Driver")}
-            {renderSelectionInput("Vehicle Number", "vehicle", "Select Vehicle")}
+            {renderInput("Pengemudi", "driver", "Masukan nama pengemudi")}
+            {renderInput("Nomor Kendaraan", "vehicle", "Masukan nomor kendaraan")}
           </View>
 
            {/* Delivery Info */}
-           <View className="bg-white rounded-xl p-4 mb-4 shadow-sm">
+           <View className="bg-white rounded-xl pt-0 mb-4">
             <Text className="text-lg font-bold text-gray-900 mb-4">
-              Delivery Details
+              Detail Pengiriman
             </Text>
-            {renderInput("Receiver Name", "receiverName", "e.g., PT. Mitra Abadi")}
-            {renderInput("Notes", "notes", "Additional delivery instructions...", {
+            {renderInput("Nama Penerima", "receiverName", "Masukan nama penerima")}
+            {renderInput("Catatan", "notes", "Masukan catatan", {
               multiline: true,
               required: false, 
             })}
           </View>
 
-          {/* Submit Button */}
-          <TouchableOpacity
-            onPress={handleSubmit}
-            className="rounded-xl py-4 items-center bg-blue-600 mb-6"
-          >
-             <Text className="text-white text-lg font-semibold">
-                Submit Surat Jalan
-              </Text>
-          </TouchableOpacity>
+          <View className="flex-row gap-4 mt-auto mb-20">
+              <TouchableOpacity 
+                  onPress={navBack}
+                  className="flex-1 bg-[#DC2626] h-[40px] rounded-lg items-center justify-center"
+              >
+                  <Text className="text-white text-sm font-bold">Keluar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity 
+                  onPress={handleSubmit}
+                  disabled={submitMutation.isPending}
+                  className="flex-1"
+              >
+                <LinearGradient
+                  colors={['#1E57E2', '#18367F']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 0, y: 1 }}
+                  style={{ borderRadius: 8 }}
+                  className="h-[40px] items-center justify-center"
+                >
+                  <Text className="text-white text-sm font-bold">Kirim Surat Jalan</Text>
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
         </ScrollView>
       </KeyboardAvoidingView>
+      )}
 
       {/* Selection Bottom Sheet */}
       <SelectionModal
@@ -298,6 +338,6 @@ export default function SuratJalanScreen() {
         onSelect={handleSelection}
         selectedValue={activePicker ? formData[activePicker as keyof typeof formData] as string : undefined}
       />
-    </SafeAreaView>
+    </View>
   );
 }

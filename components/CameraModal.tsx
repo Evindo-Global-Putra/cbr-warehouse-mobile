@@ -75,15 +75,15 @@ export function CameraModal({ visible, onClose, onCapture }: CameraModalProps) {
            </TouchableOpacity>
         </View>
 
-        <View className="absolute bottom-10 left-0 right-0 flex-row justify-around items-center">
-          <TouchableOpacity onPress={toggleCamera} className="p-3 bg-white/20 rounded-full">
+        <View className="w-full absolute bottom-20 left-7 right-0 flex-row justify-center items-center">
+          {/* <TouchableOpacity onPress={toggleCamera} className="p-3 bg-white/20 rounded-full">
             <Ionicons name="camera-reverse" size={32} color="white" />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
           <TouchableOpacity
              onPress={takePhoto}
              disabled={isRecording}
-             className="w-20 h-20 bg-white rounded-full border-4 border-gray-300 items-center justify-center"
+             className="w-20 h-20 rounded-full border-4 border-gray-300 items-center justify-center"
            >
               <View className="w-16 h-16 bg-white rounded-full" />
            </TouchableOpacity>

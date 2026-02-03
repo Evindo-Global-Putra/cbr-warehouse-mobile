@@ -5,13 +5,13 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  FlatList,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -118,7 +118,7 @@ export default function CatalogScreen() {
       {/* Product Grid */}
       {isLoading ? (
           <View className="flex-1 items-center justify-center pt-10">
-              <ActivityIndicator size="large" color="#000" />
+              <ActivityIndicator size="large" color="#1E57E2" />
           </View>
       ) : (
           <FlatList

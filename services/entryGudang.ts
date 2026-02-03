@@ -70,7 +70,7 @@ export const getEntryGudangFormOptions = async (): Promise<EntryGudangFormOption
 /**
  * Submit entry gudang form data
  */
-export interface EntryGudangSubmitData {
+export interface EntryGudangItem {
   suratJalan: string;
   noKendaraan: string;
   frontPhoto: string | null;
@@ -84,7 +84,56 @@ export interface EntryGudangSubmitData {
   printer: string;
 }
 
-export const submitEntryGudang = async (data: EntryGudangSubmitData): Promise<any> => {
-  const response = await api.post('/entry-gudang/submit', data);
+export interface EntryGudangSubmitData {
+  data:{
+    // suratJalan: string;
+    items: EntryGudangItem[];
+  }
+}
+
+export const submitEntryGudang = async (payload: EntryGudangSubmitData): Promise<any> => {
+  const formData = new FormData();
+  
+  // formData.append('suratJalan', data.suratJalan); // Removed as requested, focusing on array structure
+
+  payload.data.items.forEach((item, index) => {
+     const baseKey = `data[items][${index}]`;
+
+    formData.append(`${baseKey}[suratJalan]`, item.suratJalan);
+    formData.append(`${baseKey}[noKendaraan]`, item.noKendaraan);
+    formData.append(`${baseKey}[tipeMotor]`, item.tipeMotor);
+    formData.append(`${baseKey}[warna]`, item.warna);
+    formData.append(`${baseKey}[noRangka]`, item.noRangka);
+    formData.append(`${baseKey}[noMesin]`, item.noMesin);
+    formData.append(`${baseKey}[printer]`, item.printer);
+    
+    // Helper to append file
+    const appendFile = (field: string, uri: string | null) => {
+        if (uri) {
+            const filename = uri.split('/').pop() || `photo_${Date.now()}.jpg`;
+            const match = /\.(\w+)$/.exec(filename);
+            const type = match ? `image/${match[1]}` : `image/jpeg`;
+            
+            formData.append(`${baseKey}[${field}]`, {
+                uri,
+                name: filename,
+                type,
+            } as any);
+        }
+    };
+
+    appendFile('frontPhoto', item.frontPhoto);
+    appendFile('framePhoto', item.framePhoto);
+    appendFile('enginePhoto', item.enginePhoto);
+    appendFile('barcodePhoto', item.barcodePhoto);
+  });
+
+  const response = await api.post('/entry-gudang/submit', formData, {
+      headers: {
+          'Content-Type': 'multipart/form-data',
+      },
+      
+  });
+  console.log("Response data", response.data);
   return response.data;
 };

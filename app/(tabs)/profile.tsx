@@ -59,7 +59,7 @@ export default function ProfileScreen() {
     return (
       <View className="flex-1 items-center justify-center bg-gray-50">
        <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
-        <ActivityIndicator size="large" color="#000" />
+        <ActivityIndicator size="large" color="#1E57E2" />
       </View>
     );
   }

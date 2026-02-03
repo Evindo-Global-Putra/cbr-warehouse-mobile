@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { Tabs } from 'expo-router';
 import React from "react";
 
@@ -28,7 +28,8 @@ export default function TabLayout() {
             title: "Beranda",
             tabBarLabel: "Beranda",
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="home-outline" size={size} color={color} />
+              // <Ionicons name="home-outline" size={size} color={color} />
+              <MaterialIcons name="home-filled" size={size} color={color} />
             ),
           }}
         />

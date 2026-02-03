@@ -17,7 +17,7 @@ export function AlertModal({
   message,
   onClose,
   type = "info",
-  buttonText = "OK",
+  buttonText = "Mengerti",
 }: AlertModalProps) {
   const getStyles = () => {
     switch (type) {

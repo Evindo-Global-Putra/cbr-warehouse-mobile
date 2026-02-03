@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
+import { CameraView, useCameraPermissions } from 'expo-camera';
 import React, { useEffect, useState } from 'react';
-import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
+import { Button, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 interface ScannerModalProps {
   visible: boolean;
@@ -10,46 +10,51 @@ interface ScannerModalProps {
 }
 
 export function ScannerModal({ visible, onClose, onScan }: ScannerModalProps) {
-  const device = useCameraDevice('back');
-  const [isScanning, setIsScanning] = useState(true);
-
-  const codeScanner = useCodeScanner({
-    codeTypes: ['qr', 'ean-13'],
-    onCodeScanned: (codes) => {
-        if (isScanning && codes.length > 0) {
-            const code = codes[0];
-            if (code.value) {
-                setIsScanning(false);
-                // Vibrate or sound could be added here
-                onScan(code.value);
-                // Reset scanning after a delay or keep it false until closed? 
-                // Usually for multiple scans we want to reset.
-                setTimeout(() => setIsScanning(true), 1500); 
-            }
-        }
-    }
-  });
+  const [permission, requestPermission] = useCameraPermissions();
+  const [scanned, setScanned] = useState(false);
 
   useEffect(() => {
-      if (visible) setIsScanning(true);
+    if (visible) {
+        setScanned(false);
+    }
   }, [visible]);
 
-  if (!device) return null;
+  if (!permission) {
+    // Camera permissions are still loading.
+    return <View />;
+  }
+
+  if (!permission.granted) {
+    // Camera permissions are not granted yet.
+    return (
+      <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+        <View style={styles.container}>
+            <Text style={styles.message}>Kami membutuhkan izin anda untuk menggunakan kamera</Text>
+            <Button onPress={requestPermission} title="grant permission" />
+            <Button onPress={onClose} title="close" />
+        </View>
+      </Modal>
+    );
+  }
+
+  const handleBarcodeScanned = ({ data }: { data: string }) => {
+    if (scanned) return;
+    setScanned(true);
+    // Vibrate or sound could be added here
+    onScan(data);
+  };
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={StyleSheet.absoluteFill} className="bg-black">
-        <Camera
-          style={StyleSheet.absoluteFill}
-          device={device}
-          isActive={visible}
-          codeScanner={codeScanner}
+      <View style={styles.container}>
+        <CameraView
+          style={StyleSheet.absoluteFillObject}
+          facing="back"
+          onBarcodeScanned={scanned ? undefined : handleBarcodeScanned}
+          barcodeScannerSettings={{
+            barcodeTypes: ["qr", "ean13"],
+          }}
         />
-        
-        {/* Helper Text */}
-        {/* <View className="absolute top-20 left-0 right-0 items-center">
-             <Text className="text-white font-bold text-lg drop-shadow-md">Scan QR/Barcode</Text>
-        </View> */}
 
         {/* Focus Frame */}
         <View className="flex-1 items-center justify-center">
@@ -75,11 +80,26 @@ export function ScannerModal({ visible, onClose, onScan }: ScannerModalProps) {
         
         {/* Bottom Instructions */}
         <View className="absolute bottom-10 left-0 right-0 items-center">
-            {/* <Text className="text-white bg-black/60 px-4 py-2 rounded-full overflow-hidden">
-                Align code within the frame
-            </Text> */}
+             {scanned && (
+                <TouchableOpacity onPress={() => setScanned(false)} className="bg-blue-500 px-4 py-2 rounded-full">
+                    <Text className="text-white font-bold">Tap to Scan Again</Text>
+                </TouchableOpacity>
+             )}
         </View>
       </View>
     </Modal>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: "black"
+  },
+  message: {
+    textAlign: 'center',
+    paddingBottom: 10,
+    color: "white"
+  },
+});

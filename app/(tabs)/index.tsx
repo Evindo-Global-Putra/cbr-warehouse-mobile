@@ -218,7 +218,7 @@ export default function DashboardScreen() {
     return (
        <View className="flex-1 items-center justify-center bg-gray-50">
        <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
-        <ActivityIndicator size="large" color="#000" />
+        <ActivityIndicator size="large" color="#1E57E2" />
       </View>
     );
   }
@@ -340,7 +340,7 @@ export default function DashboardScreen() {
              {/* Entry Motorbike */}
              <TouchableOpacity 
                 className="w-[48%] bg-white border border-[#3B82F6] rounded-2xl p-4 aspect-[1.1] justify-between shadow-sm"
-                onPress={() => router.push("/features/form/masuk-gudang/index")}
+                onPress={() => router.push("/features/form/masuk-gudang")}
              >
                 <Fontisto name="motorcycle" size={50} color="#000" />
                 <Text className="font-bold text-gray-900 text-base leading-5">Entry{"\n"}Motorbike</Text>

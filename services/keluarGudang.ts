@@ -11,6 +11,13 @@ export interface LokasiPindah {
   name: string;
 }
 
+export interface ScannedItem{
+  tipeMotor: string;
+  warna: string;
+  noRangka: string;
+  noMesin: string;
+}
+
 export interface KeluarGudangFormOptions {
   alasanPemindahan: AlasanPemindahan[];
   lokasiPindah: LokasiPindah[];
@@ -29,9 +36,6 @@ export const DEFAULT_FORM_OPTIONS: KeluarGudangFormOptions = {
   ],
 };
 
-/**
- * Fetch form options from API with fallback to default data
- */
 export const getKeluarGudangFormOptions = async (): Promise<KeluarGudangFormOptions> => {
   try {
     const response = await api.get<KeluarGudangFormOptions>('/keluar-gudang/form-options');
@@ -42,20 +46,20 @@ export const getKeluarGudangFormOptions = async (): Promise<KeluarGudangFormOpti
   }
 };
 
-/**
- * Submit keluar gudang form data
- */
-export interface KeluarGudangSubmitData {
+export interface KeluarGudangItem {
   alasanPemindahan: string;
   lokasiPindah: string;
-  items: Array<{
-    code: string;
-    type: string;
-    timestamp: number;
-  }>;
+  items: ScannedItem[];
 }
 
-export const submitKeluarGudang = async (data: KeluarGudangSubmitData): Promise<any> => {
-  const response = await api.post('/keluar-gudang/submit', data);
+export interface KeluarGudangSubmitData {
+  data:{
+    // suratJalan: string;
+    items: KeluarGudangItem[];
+  }
+}
+
+export const submitKeluarGudang = async (payload: KeluarGudangSubmitData): Promise<any> => {
+  const response = await api.post('/keluar-gudang/submit', payload);
   return response.data;
 };

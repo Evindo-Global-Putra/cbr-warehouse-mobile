@@ -26,7 +26,7 @@ export default function FormScreen() {
         className="pb-5 rounded-b-[20px]"
       >
         <SafeAreaView edges={['top']} className="px-4 pt-5">
-          <Text className="text-white text-xl font-bold text-center">Forms</Text>
+          <Text className="text-white text-xl font-bold text-center">Daftar Formulir</Text>
           {/* <View className="flex-row items-center gap-3">
             <TouchableOpacity 
               className="w-10 h-10 items-center justify-center bg-white/20 rounded-full"
@@ -63,7 +63,7 @@ export default function FormScreen() {
           {isLoading ? (
                <View className="flex-1 items-center justify-center">
        <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
-        <ActivityIndicator size="large" color="#000" />
+        <ActivityIndicator size="large" color="#1E57E2" />
       </View>
           ) : (
              menuItems.map((item) => (
