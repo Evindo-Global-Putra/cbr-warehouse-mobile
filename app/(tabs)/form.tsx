@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function FormScreen() {
@@ -55,7 +55,7 @@ export default function FormScreen() {
       </LinearGradient>
 
       <ScrollView 
-        contentContainerClassName="pt-3.5 px-4 pb-24" 
+        contentContainerClassName="pt-6 px-4 pb-24" 
         showsVerticalScrollIndicator={false}
       >
         {/* Menu Grid */}
@@ -69,13 +69,25 @@ export default function FormScreen() {
              menuItems.map((item) => (
               <TouchableOpacity 
                 key={item.id} 
-                className="w-[23%] items-center mb-4"
+                className="w-[23%] items-center mb-5"
                 onPress={() => item.path ? navigateTo(item.path) : null}
               >
-                <View className="w-12 h-12 rounded-2xl items-center justify-center mb-2 bg-gray-100">
-                   <Ionicons name={item.icon as any} size={24} color={item.color} />
+                <View className="w-16 h-16 rounded-2xl items-center justify-center mb-2 bg-gray-50 overflow-hidden">
+                  {item.image ? (
+                    <Image 
+                      source={item.image} 
+                      className="w-full h-full" 
+                      resizeMode="cover" 
+                    />
+                  ) : (
+                    <View className="w-full h-full items-center justify-center bg-gray-100">
+                      <Ionicons name={item.icon as any} size={24} color={item.color} />
+                    </View>
+                  )}
                 </View>
-                <Text className="text-[11px] text-gray-700 font-medium text-center">{item.name}</Text>
+                <Text className="text-[10px] text-gray-700 font-semibold text-center leading-3" numberOfLines={2}>
+                  {item.name}
+                </Text>
               </TouchableOpacity>
             ))
           )}

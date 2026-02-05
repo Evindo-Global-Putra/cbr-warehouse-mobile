@@ -8,14 +8,14 @@ import { router } from "expo-router";
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -248,12 +248,10 @@ export default function NoticeGudangScreen() {
             }
           </View>
 
-
-
-         <View className="flex-row gap-4 mt-auto">
+          <View className="flex-row gap-4 mt-auto">
             <TouchableOpacity 
                 onPress={navBack}
-                className="flex-1 bg-[#DC2626] h-[40px] rounded-lg items-center justify-center"
+                className="flex-1 bg-[#DC2626] py-3 rounded-lg items-center justify-center"
             >
                 <Text className="text-white text-sm font-bold">Keluar</Text>
             </TouchableOpacity>
@@ -261,17 +259,17 @@ export default function NoticeGudangScreen() {
                 onPress={handleSubmit}
                 className="flex-1"
             >
-            <LinearGradient
+              <LinearGradient
                 colors={['#1E57E2', '#18367F']}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 0, y: 1 }}
                 style={{ borderRadius: 8 }}
-                className="h-[40px] items-center justify-center"
-            >
-                <Text className="text-white text-sm font-bold">Kirim</Text>
-            </LinearGradient>
+                  className="py-3 items-center justify-center"
+              >
+                <Text className="text-white text-sm font-bold">Selanjutnya</Text>
+              </LinearGradient>
             </TouchableOpacity>
-                </View>
+            </View>
         </ScrollView>
       </KeyboardAvoidingView>
       )}

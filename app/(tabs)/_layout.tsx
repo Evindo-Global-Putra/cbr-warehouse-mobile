@@ -28,7 +28,6 @@ export default function TabLayout() {
             title: "Beranda",
             tabBarLabel: "Beranda",
             tabBarIcon: ({ color, size }) => (
-              // <Ionicons name="home-outline" size={size} color={color} />
               <MaterialIcons name="home-filled" size={size} color={color} />
             ),
           }}

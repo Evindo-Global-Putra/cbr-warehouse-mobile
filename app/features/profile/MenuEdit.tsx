@@ -217,14 +217,14 @@ export default function EditProfileScreen() {
     []
   );
 
-  if (isLoading && !data) {
-    return (
-      <View className="flex-1 items-center justify-center bg-gray-50">
-       <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
-        <ActivityIndicator size="large" color="#1E57E2" />
-      </View>
-    );
-  }
+  // if (isLoading && !data) {
+  //   return (
+  //     <View className="flex-1 items-center justify-center bg-gray-50">
+  //      <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
+  //       <ActivityIndicator size="large" color="#1E57E2" />
+  //     </View>
+  //   );
+  // }
 
   return (
     <View className="flex-1 bg-white">
@@ -340,7 +340,7 @@ export default function EditProfileScreen() {
           <TouchableOpacity onPress={() => router.back()} className="p-2 -ml-2">
             <Ionicons name="chevron-back" size={28} color="black" />
           </TouchableOpacity>
-          <Text className="text-black text-lg font-bold">Customize Profile</Text>
+          <Text className="text-black text-lg font-bold">Sesuaikan Profil</Text>
           <View style={{ width: 32 }} />
         </View>
       </SafeAreaView>
@@ -368,8 +368,12 @@ export default function EditProfileScreen() {
                             resizeMode="cover"
                         />
                         ) : (
-                        <View className="w-full h-full items-center justify-center bg-gray-200">
-                            <Ionicons name="person" size={50} color="#9CA3AF" />
+                        <View className="w-full h-full items-center justify-center border border-gray-300 rounded-full">
+                            <Image 
+                                source={require('@/assets/images/person.png')}
+                                className="w-20 h-20" 
+                                resizeMode="contain" 
+                            />
                         </View>
                         )}
                     </View>
@@ -390,10 +394,10 @@ export default function EditProfileScreen() {
                 onPress={() => handleEditField('fullName', 'Name', form.fullName)}
                 className="flex-row items-center justify-between p-4 border-b border-gray-100"
             >
-                <Text className="text-base font-medium text-gray-900 w-24">Name</Text>
+                <Text className="text-base font-medium text-gray-900 w-24">Nama</Text>
                 <View className="flex-1 flex-row items-center justify-end">
                     <Text className="flex-1 text-right text-gray-600 mr-2 text-base" numberOfLines={1}>
-                        {form.fullName || "Name"}
+                        {form.fullName || "Tuliskan nama"}
                     </Text>
                     <Ionicons name="chevron-forward" size={20} color="#C7C7CC" />
                 </View>
@@ -405,7 +409,7 @@ export default function EditProfileScreen() {
                 // onPress={() => handleEditField('position', 'Position', form.position)}
                 className="flex-row items-center justify-between p-4 border-b border-gray-100"
              >
-                <Text className="text-base font-medium text-gray-900 w-24">Position</Text>
+                <Text className="text-base font-medium text-gray-900 w-24">Posisi</Text>
                 <View className="flex-1 flex-row items-center justify-end">
                     <Text className="flex-1 text-right text-gray-600 mr-2 text-base" numberOfLines={1}>
                         {form.position || "Admin Export"}
@@ -495,7 +499,7 @@ export default function EditProfileScreen() {
                         <ActivityIndicator color="white" />
                     ) : (
                         <Text className="text-white text-md font-bold">
-                        Save Changes
+                        Simpan Perubahan
                         </Text>
                     )}
                 </TouchableOpacity>

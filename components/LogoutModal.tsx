@@ -29,11 +29,11 @@ export function LogoutModal({
           </View>
 
           <Text className="text-xl font-bold text-gray-900 mb-2">
-            Logout Account?
+            Keluar Akun?
           </Text>
           <Text className="text-gray-500 text-center mb-8">
-            Are you sure you want to logout? You will need to login again to
-            access your account.
+            Apakah Anda yakin ingin keluar? Anda perlu login kembali untuk
+            mengakses akun Anda.
           </Text>
 
           <View className="flex-row w-full space-x-3 gap-3">
@@ -43,7 +43,7 @@ export function LogoutModal({
               disabled={isLoading}
             >
               <Text className="text-gray-900 font-semibold text-base">
-                Cancel
+                Batal
               </Text>
             </TouchableOpacity>
 
@@ -53,7 +53,7 @@ export function LogoutModal({
               disabled={isLoading}
             >
               <Text className="text-white font-semibold text-base">
-                {isLoading ? "Logging out..." : "Yes, Logout"}
+                {isLoading ? "Keluar..." : "Ya, Keluar"}
               </Text>
             </TouchableOpacity>
           </View>

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
-import { Dimensions, Platform, TouchableOpacity, View } from 'react-native';
+import { Dimensions, Platform, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
@@ -17,7 +17,7 @@ export default function CustomTabBar({ state, descriptors, navigation }: BottomT
         className="bg-[#1E57E2] flex-row items-center justify-around w-full shadow-lg"
         style={{ 
             height: 60,
-            paddingBottom: Platform.OS === 'ios' ? insets.bottom : 10,
+            paddingBottom: Platform.OS === 'ios' ? insets.bottom : 0,
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,
             shadowColor: "#000",
@@ -29,6 +29,7 @@ export default function CustomTabBar({ state, descriptors, navigation }: BottomT
             shadowRadius: 4,
             elevation: 10,
             marginBottom: 40,
+            
         }}
       >
         {state.routes.map((route: any, index: number) => {
@@ -90,7 +91,7 @@ export default function CustomTabBar({ state, descriptors, navigation }: BottomT
 
             if (route.name === 'index') {
               return isFocused ? 
-                <Ionicons name="home" size={28} color={activeColor} /> : 
+                <Ionicons name="home" size={28} color={activeColor} /> :
                 <Ionicons name="home-outline" size={28} color={inactiveColor} />;
             } else if (route.name === 'profile') {
               return isFocused ? 
@@ -100,14 +101,26 @@ export default function CustomTabBar({ state, descriptors, navigation }: BottomT
             return null;
           };
 
+          const label =
+            options.tabBarLabel !== undefined
+              ? options.tabBarLabel
+              : options.title !== undefined
+              ? options.title
+              : route.name;
+
+          const labelColor = isFocused ? '#ffffff' : '#9CA3AF';
+
           return (
             <TouchableOpacity
               key={route.key}
               onPress={onPress}
-              className="flex-1 items-center justify-center py-1"
+              className="flex-1 items-center justify-center"
               activeOpacity={0.7}
             >
               {getIcon()}
+              <Text style={{ color: labelColor, fontSize: 10, fontWeight: isFocused ? '600' : '400' }}>
+                {label}
+              </Text>
             </TouchableOpacity>
           );
         })}

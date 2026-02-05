@@ -1,25 +1,16 @@
 import { LogoutModal } from "@/components/LogoutModal";
 import { useLogout, useProfile } from "@/hooks/useProfile";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  ActivityIndicator,
   Image,
   ScrollView,
   Text,
   TouchableOpacity,
   View
 } from "react-native";
-
-type MenuItem = {
-  icon: keyof typeof Ionicons.glyphMap;
-  title: string;
-  subtitle: string;
-  color: string;
-  iconColor: string;
-  onPress?: () => void;
-};
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -36,33 +27,14 @@ export default function ProfileScreen() {
     }
   };
 
-  const menuItems: MenuItem[] = [
-    {
-      icon: "person-outline",
-      title: "Edit Profile",
-      subtitle: "Update your personal information",
-      color: "bg-blue-100",
-      iconColor: "#3B82F6",
-      onPress: () => router.push("/features/profile/MenuEdit"),
-    },
-    {
-      icon: "log-out-outline",
-      title: "Logout",
-      subtitle: "Sign out from your account",
-      color: "bg-red-100",
-      iconColor: "#EF4444",
-      onPress: () => setShowLogoutModal(true),
-    },
-  ];
-
-  if (isLoading && !data) {
-    return (
-      <View className="flex-1 items-center justify-center bg-gray-50">
-       <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
-        <ActivityIndicator size="large" color="#1E57E2" />
-      </View>
-    );
-  }
+  // if (isLoading && !data) {
+  //   return (
+  //     <View className="flex-1 items-center justify-center bg-gray-50">
+  //       <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
+  //       <ActivityIndicator size="large" color="#1E57E2" />
+  //     </View>
+  //   );
+  // }
 
   const profile = data ?? {
     fullName: "Setya Achsanul Arief",
@@ -73,128 +45,159 @@ export default function ProfileScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      {/* Header */}
-      <View className="bg-white pt-12 pb-6 px-5 shadow-sm">
-        <Text className="text-2xl font-bold text-gray-900 mb-6">Profile</Text>
-
-        {/* Profile Card */}
-        <View className="bg-white border border-[#3B82F6] rounded-2xl p-6 mb-4">
-          <View className="flex-row items-center">
-            <View className="w-20 h-20 bg-[#3B82F6] rounded-full items-center justify-center mr-4 overflow-hidden">
-              {profile.avatar ? (
-                <Image
-                  source={{ uri: profile.avatar }}
-                  className="w-full h-full"
-                  resizeMode="cover"
-                />
-              ) : (
-                <Ionicons name="person" size={40} color="white" />
-              )}
+    <View className="flex-1 bg-gray-50">
+      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        {/* Header Section */}
+        <LinearGradient
+          colors={['#1E57E2', '#18367F']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 1 }}
+          style={{
+            paddingBottom: 32,
+            paddingTop: 48,
+            borderBottomLeftRadius: 40,
+            borderBottomRightRadius: 40,
+            marginBottom: 24,
+          }}
+        >
+          <View className="px-5">
+            {/* Top Bar Navigation */}
+            <View className="flex-row justify-end mb-4">
+              <TouchableOpacity
+                onPress={() => router.push("/features/profile/MenuEdit")}
+                className="p-2"
+              >
+                <MaterialIcons name="edit" size={26} color="white" />
+              </TouchableOpacity>
             </View>
-            <View className="flex-1">
-              <Text className="text-black text-xl font-bold mb-1">
+
+            {/* Centered Profile Info */}
+            <View className="items-center">
+              <View className="w-28 h-28 mb-4 rounded-full border-4 border-gray-50 shadow-sm overflow-hidden bg-gray-100 items-center justify-center">
+                {profile.avatar ? (
+                  <Image
+                    source={{ uri: profile.avatar }}
+                    className="w-full h-full"
+                    resizeMode="cover"
+                  />
+                ) : (
+                  // <Ionicons name="person" size={48} color="#9CA3AF" />
+                   <Image 
+                      source={require('@/assets/images/person.png')}
+                      className="w-20 h-20" 
+                      resizeMode="contain" 
+                    />
+                )}
+              </View>
+              <Text className="text-lg font-bold text-white text-center mb-1">
                 {profile.fullName}
               </Text>
-              <Text className="text-black text-sm mb-1">
+              <Text className="text-white text-md text-center">
                 {profile.position || profile.role}
               </Text>
-              <View className="flex-row items-center">
-                <Text className="text-black text-sm">
-                  {/* {profile.email} */}
-                  Jakarta Warehouse
-                </Text>
-              </View>
+             {/* <Text className="text-gray-400 text-sm text-center mt-1">
+                Jakarta Warehouse
+              </Text> */}
             </View>
           </View>
-        </View>
-      </View>
+        </LinearGradient>
 
-      {/* Menu Items */}
-      <ScrollView
-        className="flex-1 pt-4"
-        // refreshControl={
-        //   <RefreshControl refreshing={isLoading} onRefresh={refetch} />
-        // }
-      >
         <View className="px-5 pb-8">
-          {/* Stats Section */}
-          <Text className="text-lg font-bold text-gray-900 mb-3">
-            Daily Information
-          </Text>
-          <View className="mb-6 space-y-3">
-            {/* Task Done */}
-            <View className="bg-white border border-[#1B573D] rounded-xl p-4 flex-row items-center justify-between">
+          {/* Blue Banner */}
+          <LinearGradient
+            colors={["#1E57E2", "#18367F"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={{
+              borderBottomLeftRadius: 20,
+              borderBottomRightRadius: 20,
+              borderTopLeftRadius: 20,
+              borderTopRightRadius: 20,
+            }}
+            className="p-5 mb-6 shadow-md"
+          >
+            <View className="flex-row justify-between items-center">
+              <View className="flex-1 mr-4 ">
+                <Text className="text-white font-bold text-lg mb-1">
+                  Peforma Harian
+                </Text>
+                <Text className="text-blue-100 text-sm leading-5">
+                  Cek aktivitas dan status gudang harian Anda.
+                </Text>
+              </View>
+              <View className="bg-white/20 p-2 rounded-full">
+                <Ionicons name="stats-chart" size={24} color="white" />
+              </View>
+            </View>
+          </LinearGradient>
+
+          {/* Stats Section (Horizontal) */}
+          <View className="mb-6">
+            <View className="flex-row justify-between items-center mb-3">
+              <Text className="text-lg font-bold text-gray-900">Ringkasan Aktifitas</Text>
+            </View>
             
-              <View>
-                 <Text className="text-[10px] text-gray-500 justify-left text-left font-medium mb-1">Achievements</Text>
-                 <Text className="text-lg font-bold text-gray-900">Task Done</Text>
+            {/* Horizontal Stats Card */}
+            <View className="bg-white rounded-2xl p-5 flex-row justify-between items-center shadow-sm border border-gray-300">
+              
+              {/* Done */}
+              <View className="items-center flex-1 border-r border-gray-100">
+                <Text className="text-3xl font-bold text-gray-900 mb-1">100</Text>
+                 <Text className="text-xs text-green-600 font-medium bg-green-50 px-2 py-0.5 rounded-full">
+                   Selesai
+                 </Text>
               </View>
-              <View className="items-end">
-                 {/* <View className="w-6 h-6 rounded-full border border-gray-900 items-center justify-center mb-1">
-                    <Ionicons name="checkmark" size={16} color="black" />
-                 </View> */}
-                   <MaterialIcons name="check-circle" size={24} color="#1B573D" />
-                 <Text className="text-2xl font-bold text-gray-900">100</Text>
-              </View>
-            </View>
 
-            {/* Waiting Confirmation */}
-            <View className="bg-white border border-[#3B82F6] rounded-xl p-4 mt-3 flex-row items-center justify-between">
-              <View>
-                 <Text className="text-[10px] text-gray-500 font-medium mb-1">Pending</Text>
-                 <Text className="text-lg font-bold text-gray-900">Waiting Confirmation</Text>
+              {/* Waiting */}
+              <View className="items-center flex-1 border-r border-gray-100">
+                <View className="flex-row items-start">
+                   <Text className="text-3xl font-bold text-gray-900 mb-1">54</Text>
+                   <Text className="text-[10px] text-red-500 font-bold ml-0.5 mt-1">+4</Text>
+                </View>
+                 <Text className="text-xs text-orange-600 font-medium bg-orange-50 px-2 py-0.5 rounded-full">
+                   Tertunda
+                 </Text>
               </View>
-              <View className="items-end">
-                 {/* <View className="items-center justify-center mb-1">
-                    <Ionicons name="alert-circle-outline" size={24} color="black" />
-                 </View> */}
-                  <MaterialIcons name="error" size={24} color="#911A1A" />
-                 <Text className="text-2xl font-bold text-gray-900">54</Text>
-              </View>
-            </View>
 
-            {/* Task Incomplete */}
-            <View className="bg-white border border-[#3B82F6] rounded-xl p-4 mt-3 flex-row items-center justify-between">
-              <View>
-                 <Text className="text-[10px] text-gray-500 font-medium mb-1">Need Confirmation</Text>
-                 <Text className="text-lg font-bold text-gray-900">Task Incomplete</Text>
+               {/* Incomplete */}
+              <View className="items-center flex-1">
+                <View className="flex-row items-start">
+                   <Text className="text-3xl font-bold text-gray-900 mb-1">6</Text>
+                   <Text className="text-[10px] text-red-500 font-bold ml-0.5 mt-1">+1</Text>
+                </View>
+                 <Text className="text-xs text-red-600 font-medium bg-red-50 px-2 py-0.5 rounded-full">
+                   Tidak Selesai
+                 </Text>
               </View>
-              <View className="items-end">
-                 {/* <View className="items-center justify-center mb-1">
-                    <Ionicons name="close-outline" size={24} color="black" />
-                 </View> */}
-                 <MaterialIcons name="close" size={24} color="#000" />
-                 <Text className="text-2xl font-bold text-gray-900">4</Text>
-              </View>
+
             </View>
           </View>
 
           {/* Account Settings */}
           <Text className="text-lg font-bold text-gray-900 mb-3">
-            Account Settings
+            Pengaturan Akun
           </Text>
-          {menuItems.map((item, index) => (
-            <TouchableOpacity
-              key={index}
-              className="bg-white rounded-xl p-4 mb-3 shadow-sm border border-[#3B82F6] flex-row items-center"
-              onPress={item.onPress}
-              style={{ elevation: 2 }}
-            >
-              <View
-                className={`${item.color} w-12 h-12 rounded-xl items-center justify-center mr-4`}
+
+           <View className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+             <TouchableOpacity
+                className="p-4 flex-row items-center border-b border-gray-50 active:bg-gray-50"
+                onPress={() => setShowLogoutModal(true)}
               >
-                <Ionicons name={item.icon} size={24} color={item.iconColor} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-gray-900 font-semibold text-base mb-1">
-                  {item.title}
-                </Text>
-                <Text className="text-gray-500 text-sm">{item.subtitle}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#9CA3AF" />
-            </TouchableOpacity>
-          ))}
+                <View className="w-10 h-10 rounded-full bg-red-50 items-center justify-center mr-4">
+                  <Ionicons name="log-out-outline" size={22} color="#EF4444" />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-gray-900 font-semibold text-base mb-0.5">Keluar</Text>
+                  <Text className="text-gray-500 text-xs">Keluar dari akun</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color="black" />
+              </TouchableOpacity>
+           </View>
+
+           <View className="mt-8 flex-row justify-center items-center opacity-30">
+              <Text className="text-gray-900 text-xs">Version 1.0.0</Text>
+           </View>
+
         </View>
       </ScrollView>
 
