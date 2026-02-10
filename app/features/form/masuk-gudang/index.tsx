@@ -582,7 +582,7 @@ export default function EntryGudangScreen() {
         {/* <View className="bg-white rounded-2xl p-4 mb-4 shadow-sm border border-gray-100">
           <Text className="text-sm font-semibold text-gray-700 mb-3">Detail Kendaraan</Text>
           <Image 
-             source={require('@/assets/images/motor.webp')}
+             source={require('@/assets/images/motor.png')}
             className="w-full h-48 rounded-xl" 
             resizeMode="cover" 
           />
@@ -851,7 +851,7 @@ export default function EntryGudangScreen() {
       </LinearGradient>
       {isLoading ? (
          <View className="flex-1 items-center justify-center bg-gray-50">
-       <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
+       <Text className="text-sm text-gray-900 mb-2 font-bold">Memuat...</Text>
         <ActivityIndicator size="large" color="#1E57E2" />
       </View>
       ) : (

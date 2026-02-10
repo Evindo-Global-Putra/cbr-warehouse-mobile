@@ -109,9 +109,9 @@ export default function RegisterScreen() {
             {/* Header */}
             <View className="items-center mb-8">
                  <Image
-                        source={require('@/assets/images/icon.png')}
-                        style={{ width: 100, height: 100, alignSelf: 'center' }}
-                      />
+                      source={require('@/assets/images/icon.png')}
+                      style={{ width: 100, height: 100, alignSelf: 'center' }}
+                  />
               <Text className="text-xl font-bold text-blue-600 mb-2 mt-4">
                 Welcome to CBR Motor
               </Text>

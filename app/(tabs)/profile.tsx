@@ -30,18 +30,19 @@ export default function ProfileScreen() {
   // if (isLoading && !data) {
   //   return (
   //     <View className="flex-1 items-center justify-center bg-gray-50">
-  //       <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
+  //       <Text className="text-sm text-gray-900 mb-2 font-bold">Memuat...</Text>
   //       <ActivityIndicator size="large" color="#1E57E2" />
   //     </View>
   //   );
   // }
 
   const profile = data ?? {
-    fullName: "Setya Achsanul Arief",
+    fullName: "John Doe",
     role: "Admin Export",
     email: "john.doe@example.com",
     avatar: undefined,
     position: "Admin Export",
+    status: "Sedang Bekerja",
   };
 
   return (
@@ -67,7 +68,10 @@ export default function ProfileScreen() {
                 onPress={() => router.push("/features/profile/MenuEdit")}
                 className="p-2"
               >
-                <MaterialIcons name="edit" size={26} color="white" />
+                <View className="flex-row items-center">
+                    {/* <Text className="text-white text-md font-medium mr-2">Edit</Text> */}
+                  <MaterialIcons name="edit" size={26} color="white" className="pb-0.5"/>
+                </View>
               </TouchableOpacity>
             </View>
 
@@ -95,6 +99,20 @@ export default function ProfileScreen() {
               <Text className="text-white text-md text-center">
                 {profile.position || profile.role}
               </Text>
+              {profile.status && (
+                <View className="flex-row items-center mt-2 bg-white/10 px-3 py-1 rounded-full">
+                  <View 
+                    className={`w-2 h-2 rounded-full mr-2 ${
+                      profile.status === "On Duty" || profile.status === "Sedang Bekerja" ? "bg-red-500" : 
+                      profile.status === "Available" ? "bg-green-500" : 
+                      profile.status === "Istirahat" ? "bg-yellow-500" : "bg-gray-400"
+                    }`}
+                  />
+                  <Text className="text-white text-xs font-medium">
+                    {profile.status}
+                  </Text>
+                </View>
+              )}
              {/* <Text className="text-gray-400 text-sm text-center mt-1">
                 Jakarta Warehouse
               </Text> */}
@@ -138,35 +156,35 @@ export default function ProfileScreen() {
             </View>
             
             {/* Horizontal Stats Card */}
-            <View className="bg-white rounded-2xl p-5 flex-row justify-between items-center shadow-sm border border-gray-300">
+            <View className="bg-white rounded-2xl p-4 flex-row justify-between items-center shadow-sm border border-gray-100">
               
               {/* Done */}
               <View className="items-center flex-1 border-r border-gray-100">
-                <Text className="text-3xl font-bold text-gray-900 mb-1">100</Text>
+                <Text className="text-2xl font-bold text-gray-900 mb-1">100</Text>
                  <Text className="text-xs text-green-600 font-medium bg-green-50 px-2 py-0.5 rounded-full">
-                   Selesai
+                   Pekerjaan Selesai
                  </Text>
               </View>
 
               {/* Waiting */}
               <View className="items-center flex-1 border-r border-gray-100">
                 <View className="flex-row items-start">
-                   <Text className="text-3xl font-bold text-gray-900 mb-1">54</Text>
-                   <Text className="text-[10px] text-red-500 font-bold ml-0.5 mt-1">+4</Text>
+                   <Text className="text-2xl font-bold text-gray-900 mb-1">54</Text>
+                   {/* <Text className="text-[10px] text-red-500 font-bold ml-0.5 mt-1">+4</Text> */}
                 </View>
-                 <Text className="text-xs text-orange-600 font-medium bg-orange-50 px-2 py-0.5 rounded-full">
-                   Tertunda
+                 <Text className="text-xs text-orange-600 font-medium bg-orange-50 py-0.5 rounded-full">
+                   Menunggu Konfirmasi
                  </Text>
               </View>
 
                {/* Incomplete */}
               <View className="items-center flex-1">
                 <View className="flex-row items-start">
-                   <Text className="text-3xl font-bold text-gray-900 mb-1">6</Text>
-                   <Text className="text-[10px] text-red-500 font-bold ml-0.5 mt-1">+1</Text>
+                   <Text className="text-2xl font-bold text-gray-900 mb-1">6</Text>
+                   {/* <Text className="text-[10px] text-red-500 font-bold ml-0.5 mt-1">+1</Text> */}
                 </View>
                  <Text className="text-xs text-red-600 font-medium bg-red-50 px-2 py-0.5 rounded-full">
-                   Tidak Selesai
+                   Bermasalah
                  </Text>
               </View>
 
@@ -194,8 +212,8 @@ export default function ProfileScreen() {
               </TouchableOpacity>
            </View>
 
-           <View className="mt-8 flex-row justify-center items-center opacity-30">
-              <Text className="text-gray-900 text-xs">Version 1.0.0</Text>
+           <View className="mt-4 flex-row justify-center items-center opacity-30">
+              <Text className="text-gray-900 text-xs">Versi 1.0.0</Text>
            </View>
 
         </View>

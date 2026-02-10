@@ -7,6 +7,7 @@ export interface ProfileType {
   position?: string;
   avatar?: string;
   role?: string;
+  status?: string;
 }
 
 // Type khusus untuk form

@@ -655,7 +655,7 @@ export default function LoadingGudangScreen() {
       {isLoading ? (
         <View className="flex-1 justify-center items-center">
           <ActivityIndicator size="large" color="#1E57E2" />
-          <Text className="text-gray-600 mt-4">Loading...</Text>
+          <Text className="text-gray-600 mt-4">Memuat...</Text>
         </View>
       ) : (
         <View className="flex-1 px-6 pt-4">

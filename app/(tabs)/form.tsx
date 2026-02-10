@@ -62,7 +62,7 @@ export default function FormScreen() {
         <View className="flex-row flex-wrap justify-between mb-6 pt-5">
           {isLoading ? (
                <View className="flex-1 items-center justify-center">
-       <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
+       <Text className="text-sm text-gray-900 mb-2 font-bold">Memuat...</Text>
         <ActivityIndicator size="large" color="#1E57E2" />
       </View>
           ) : (

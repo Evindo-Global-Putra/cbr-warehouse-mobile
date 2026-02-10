@@ -10,6 +10,7 @@ export interface UserProfile {
   bio?: string;
   position?: string;
   avatar?: string;
+  status?: string;
 }
 
 export const profileAPI = {

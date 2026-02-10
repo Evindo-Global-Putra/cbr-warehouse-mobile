@@ -50,27 +50,27 @@ export default function ForgotPasswordScreen() {
 
   const handleForgotPassword = async () => {
     if (!email.trim()) {
-      showAlert("Error", "Please enter your email address", "error");
+      showAlert("Error", "Silahkan masukkan alamat email Anda", "error");
       return;
     }
 
     // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      showAlert("Error", "Please enter a valid email address", "error");
+      showAlert("Error", "Silahkan masukkan alamat email yang valid", "error");
       return;
     }
 
     try {
       await forgotPasswordMutation.mutateAsync({ email });
       showAlert(
-        "Email Sent",
-        "If an account exists with this email, you will receive password reset instructions.",
+        "Email Terkirim",
+        "Jika ada akun dengan email ini, Anda akan menerima instruksi reset kata sandi.",
         "success",
         () => router.back()
       );
     } catch (error) {
-      showAlert("Error", "Failed to send forgot password email. Please try again.", "error");
+      showAlert("Error", "Gagal mengirim email reset kata sandi. Silakan coba lagi.", "error");
     }
   };
 
@@ -106,11 +106,10 @@ export default function ForgotPasswordScreen() {
                 <Ionicons name="lock-closed-outline" size={40} color="#3B82F6" />
               </View>
               <Text className="text-3xl font-bold text-gray-900 mb-2">
-                Forgot Password?
+                Lupa Kata Sandi?
               </Text>
-              <Text className="text-gray-600 text-base text-center px-4">
-                Don't worry! Enter your email address and we'll send you a link
-                to reset your password.
+              <Text className="text-gray-600 text-sm text-center px-4">
+                Jangan khawatir! Masukkan alamat email Anda dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi Anda.
               </Text>
             </View>
 
@@ -119,13 +118,13 @@ export default function ForgotPasswordScreen() {
               {/* Email Input */}
               <View className="mb-6">
                 <Text className="text-gray-700 text-sm font-medium mb-2">
-                  Email Address
+                  Alamat Email
                 </Text>
-                <View className="flex-row items-center border border-blue-200 rounded-2xl px-4 py-3 bg-white">
+                <View className="flex-row items-center border border-blue-300 rounded-2xl px-4 py-1 bg-white">
                   <Ionicons name="mail-outline" size={20} color="#94A3B8" />
                   <TextInput
                     className="flex-1 ml-3 text-gray-900"
-                    placeholder="Enter your email"
+                    placeholder="Masukkan alamat email"
                     placeholderTextColor="#94A3B8"
                     keyboardType="email-address"
                     autoCapitalize="none"
@@ -140,7 +139,7 @@ export default function ForgotPasswordScreen() {
               <TouchableOpacity
                 onPress={handleForgotPassword}
                 disabled={forgotPasswordMutation.isPending}
-                className={`rounded-2xl py-4 items-center ${
+                className={`rounded-2xl py-3 items-center ${
                   forgotPasswordMutation.isPending
                     ? "bg-blue-300"
                     : "bg-blue-600"
@@ -151,7 +150,7 @@ export default function ForgotPasswordScreen() {
                   <ActivityIndicator color="#fff" />
                 ) : (
                   <Text className="text-white text-base font-semibold">
-                    Send Reset Link
+                    Kirim
                   </Text>
                 )}
               </TouchableOpacity>
@@ -159,12 +158,12 @@ export default function ForgotPasswordScreen() {
               {/* Back to Login */}
               <View className="flex-row justify-center mt-6">
                 <Text className="text-gray-500 text-sm">
-                  Remember your password?{" "}
+                  Sudah ingat password Anda?{" "}
                 </Text>
                 <Link href={"/(auth)/login" as any} asChild>
                   <TouchableOpacity>
                     <Text className="text-blue-600 text-sm font-medium">
-                      Back to Login
+                      Kembali ke Login
                     </Text>
                   </TouchableOpacity>
                 </Link>
@@ -180,15 +179,14 @@ export default function ForgotPasswordScreen() {
                   color="#3B82F6"
                   className="mr-2"
                 />
-                {/* <View className="flex-1">
+                <View className="flex-1">
                   <Text className="text-blue-900 text-sm font-medium mb-1">
-                    Need Help?
+                    Perlu Bantuan?
                   </Text>
                   <Text className="text-blue-700 text-xs">
-                    If you don't receive an email within a few minutes, check
-                    your spam folder or contact support.
+                    Jika Anda tidak menerima email dalam beberapa menit, periksa folder spam atau hubungi dukungan.
                   </Text>
-                </View> */}
+                </View>
               </View>
             </View>
           </View>

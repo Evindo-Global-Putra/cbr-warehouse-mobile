@@ -10,14 +10,15 @@ interface AuthState {
     username: string;
     email: string;
     fullName: string;
-    status: string;
+    status?: string;
   } | null;
   justLoggedIn: boolean;
   isFirstLogin: boolean;
   login: (
     token: string,
-    user: { id: string; username: string; email: string; fullName: string; status: string }
+    user: { id: string; username: string; email: string; fullName: string; status?: string }
   ) => void;
+  updateUser: (user: Partial<AuthState['user']>) => void;
   logout: () => void;
   clearJustLoggedIn: () => void;
   markNotFirstLogin: () => void;
@@ -30,9 +31,11 @@ export const useAuthStore = create<AuthState>()(
       token: null,
       user: null,
       justLoggedIn: false,
-      status:null,
       isFirstLogin: true, // Default to true for new users
       login: (token, user) => set({ isAuthenticated: true, token, user, justLoggedIn: true }),
+      updateUser: (user) => set((state) => ({ 
+        user: state.user ? { ...state.user, ...user } : null 
+      })),
       logout: () => set({ isAuthenticated: false, token: null, user: null, justLoggedIn: false }),
       clearJustLoggedIn: () => set({ justLoggedIn: false }),
       markNotFirstLogin: () => set({ isFirstLogin: false }),

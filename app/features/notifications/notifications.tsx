@@ -2,11 +2,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import React, { useState } from "react";
 import {
-    Dimensions,
-    FlatList,
-    Text,
-    TouchableOpacity,
-    View
+  Dimensions,
+  FlatList,
+  Text,
+  TouchableOpacity,
+  View
 } from "react-native";
 
 const { width } = Dimensions.get("window");
@@ -69,7 +69,7 @@ export default function NotificationScreen() {
       <Stack.Screen
         options={{
           headerShown: true,
-          title: "Notifications",
+          title: "Notifikasi",
           headerLeft: () => (
             <TouchableOpacity onPress={() => router.back()} className="mr-4">
               <Ionicons name="arrow-back" size={24} color="black" />
@@ -91,10 +91,10 @@ export default function NotificationScreen() {
             </View>
             
             <Text className="text-2xl font-bold text-gray-900 mb-2">
-              No notifications yet
+              Belum ada notifikasi
             </Text>
             <Text className="text-gray-500 text-center px-10 mb-8 leading-6">
-              Your notification will appear here once you've received them.
+              Notifikasi Anda akan muncul di sini setelah Anda menerimanya.
             </Text>
             
             {/* <View className="items-center">

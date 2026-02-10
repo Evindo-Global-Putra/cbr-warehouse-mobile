@@ -19,12 +19,19 @@ export function useProfile() {
 
 export function useUpdateProfile() {
   const queryClient = useQueryClient();
+  const updateUser = useAuthStore((state) => state.updateUser);
 
   return useMutation({
     mutationFn: (payload: Partial<UserProfile>) =>
       profileAPI.updateProfile(payload),
     onSuccess: (data) => {
       queryClient.setQueryData(profileKeys.detail(), data);
+      // Update auth store with the latest profile data to sync Dashboard
+      updateUser({
+        fullName: data.fullName,
+        email: data.email,
+        status: data.status,
+      });
     },
   });
 }

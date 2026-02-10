@@ -2,18 +2,19 @@ import { AlertModal } from "@/components/AlertModal";
 import { useLogin } from "@/hooks/use-auth";
 import { useAuthStore } from "@/store/authStore";
 import { Ionicons } from "@expo/vector-icons";
-import { Image } from "expo-image";
+// import { Image } from "expo-image";
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import {
-    ActivityIndicator,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -48,7 +49,7 @@ export default function LoginScreen() {
 
   const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
-      showAlert("Error", "Please enter both username and password", "error");
+      showAlert("Kesalahan", "Mohon Masukan Email dan Password", "error");
       return;
     }
 
@@ -61,8 +62,8 @@ export default function LoginScreen() {
     } catch (error) {
       console.log(error);
       showAlert(
-        "Login Failed",
-        "Invalid username or password. Please try again.",
+        "Login Gagal",
+        "Email atau Password Salah. Silahkan Coba Lagi.",
         "error"
       );
     }
@@ -72,8 +73,8 @@ export default function LoginScreen() {
     const mockUser = {
       id: "bypass-id",
       username: "Guest",
-      email: "guest@example.com",
-      fullName: "Guest User",
+      email: "admincbr@gmail.com",
+      fullName: "Admin Gudang",
     };
     login("mock-token", mockUser);
     
@@ -104,30 +105,35 @@ export default function LoginScreen() {
           <View className="flex-1 px-6 pt-8 pb-6">
             {/* Header */}
             <View className="items-center mb-8">
-                 <Image
-                        source={require('@/assets/images/icon.png')}
-                        style={{ width: 100, height: 100, alignSelf: 'center' }}
-                      />
-              <Text className="text-xl font-bold text-blue-600 mb-2 mt-4">
+                <Image
+                    source={require('@/assets/images/cbrwhite.png')}
+                    style={{ width: 400, height: 100, alignSelf: 'center' }}
+                />
+              {/* <Text className="text-xl font-bold text-blue-600 mb-2 mt-4">
                 CBR Motor
-              </Text>
+              </Text> */}
+                <Image 
+                    source={require('@/assets/images/render.png')}
+                    className="w-64 h-64" 
+                    resizeMode="cover" 
+                                 />
               {/* <Text className="text-gray-600 text-lg text-center mt-4 font-bold">
                 Login to your Account
               </Text> */}
             </View>
 
-            {/* Form */}
+            {/* Form */}  
             <View className="mb-6">
               {/* Username Input */}
               <View className="mb-4">
                 <Text className="text-gray-700 text-sm font-medium mb-2">
                 Email
                 </Text>
-                <View className="flex-row items-center border border-blue-200 rounded-2xl px-4 py-3 bg-white">
+                <View className="flex-row items-center border border-blue-300 rounded-2xl px-4 py-1 bg-white">
                   <Ionicons name="person-outline" size={20} color="#94A3B8" />
                   <TextInput
-                    className="flex-1 ml-3 text-gray-900"
-                    placeholder="Enter your username"
+                    className="flex-1 ml-3 text-black text-sm"
+                    placeholder="Masukan Email"
                     placeholderTextColor="#94A3B8"
                     autoCapitalize="none"
                     autoComplete="username"
@@ -142,15 +148,15 @@ export default function LoginScreen() {
                 <Text className="text-gray-700 text-sm font-medium mb-2">
                   Password
                 </Text>
-                <View className="flex-row items-center border border-blue-200 rounded-2xl px-4 py-3 bg-white">
+                <View className="flex-row items-center border border-blue-300 rounded-2xl px-4 py-1 bg-white">
                   <Ionicons
                     name="lock-closed-outline"
                     size={20}
                     color="#94A3B8"
                   />
                   <TextInput
-                    className="flex-1 ml-3 text-gray-900"
-                    placeholder="Enter your password"
+                    className="flex-1 ml-3 text-black text-sm"
+                    placeholder="Masukan Password"
                     placeholderTextColor="#94A3B8"
                     secureTextEntry={!showPassword}
                     autoCapitalize="none"
@@ -175,7 +181,7 @@ export default function LoginScreen() {
               <Link href={"/(auth)/forgot-password" as any} asChild>
                 <TouchableOpacity className="self-end mb-6">
                   <Text className="text-blue-600 text-sm font-medium">
-                    Forgot Password?
+                    Lupa Password?
                   </Text>
                 </TouchableOpacity>
               </Link>
@@ -184,7 +190,7 @@ export default function LoginScreen() {
               <TouchableOpacity
                 onPress={handleLogin}
                 disabled={loginMutation.isPending}
-                className={`rounded-2xl py-4 items-center ${
+                className={`rounded-2xl py-3 items-center ${
                   loginMutation.isPending ? "bg-blue-300" : "bg-blue-600"
                 }`}
                 activeOpacity={0.8}
@@ -193,18 +199,18 @@ export default function LoginScreen() {
                   <ActivityIndicator color="#fff" />
                 ) : (
                   <Text className="text-white text-base font-semibold">
-                    Sign in
+                    Masuk
                   </Text>
                 )}
               </TouchableOpacity>
 
               <TouchableOpacity
                 onPress={handleBypassLogin}
-                className="rounded-2xl py-4 mt-4 items-center bg-gray-500"
+                className="rounded-2xl py-3 mt-4 items-center bg-gray-500"
                 activeOpacity={0.8}
               >
                 <Text className="text-white text-base font-semibold">
-                  Bypass Sign in
+                  Bypass
                 </Text>
               </TouchableOpacity>
 

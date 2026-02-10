@@ -38,14 +38,21 @@ export default function EditProfileScreen() {
     website: data?.website || "",
     bio: data?.bio || "",
     position: data?.position || "",
+    status: data?.status || "",
   });
   const [avatar, setAvatar] = useState<string | undefined>(data?.avatar);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [countryCode, setCountryCode] = useState("+62");
   const [showCountryPicker, setShowCountryPicker] = useState(false);
   const [showPinterestPicker, setShowPinterestPicker] = useState(false);
+  const [showStatusPicker, setShowStatusPicker] = useState(false);
   
-  // Generic Edit Modal State
+  const statusOptions = [
+    "Sedang Bekerja",
+    "Tersedia",
+    "Istirahat",
+    "Tidak Masuk",
+  ];
   const [currentEditField, setCurrentEditField] = useState<{
     key: keyof ProfileFormType;
     label: string;
@@ -132,6 +139,7 @@ export default function EditProfileScreen() {
         website: data.website,
         bio: data.bio,
         position: data.position,
+        status: data.status,
       });
       setCountryCode(initialCode);
       setAvatar(data.avatar);
@@ -194,23 +202,30 @@ export default function EditProfileScreen() {
       {
         key: "email",
         label: "Email",
-        placeholder: "you@example.com",
+        placeholder: "Tuliskan Email",
         icon: "mail-outline",
         keyboardType: "email-address",
       },
       // Phone is handled separately now
       {
         key: "fullName",
-        label: "Name",
+        label: "Nama",
         placeholder: "Tuliskan Nama",
         icon: "person-outline",
         keyboardType: "default",
       },
       {
         key: "position",
-        label: "Position",
-        placeholder: "e.g. Manager",
+        label: "Jabatan",
+        placeholder: "Tuliskan Jabatan",
         icon: "briefcase-outline",
+        keyboardType: "default",
+      },
+      {
+        key: "status",
+        label: "Status",
+        placeholder: "Tuliskan Status",
+        icon: "pulse-outline",
         keyboardType: "default",
       },
     ],
@@ -220,7 +235,7 @@ export default function EditProfileScreen() {
   // if (isLoading && !data) {
   //   return (
   //     <View className="flex-1 items-center justify-center bg-gray-50">
-  //      <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
+  //      <Text className="text-sm text-gray-900 mb-2 font-bold">Memuat...</Text>
   //       <ActivityIndicator size="large" color="#1E57E2" />
   //     </View>
   //   );
@@ -263,7 +278,7 @@ export default function EditProfileScreen() {
                 Edit {currentEditField?.label}
              </Text>
              <Text className="text-sm text-gray-500 mb-6">
-                Update your {currentEditField?.label?.toLowerCase()} information below.
+                Perbarui {currentEditField?.label?.toLowerCase()} Anda di bawah ini.
              </Text>
 
              <TextInput
@@ -335,6 +350,52 @@ export default function EditProfileScreen() {
         </TouchableOpacity>
       </Modal>
 
+      {/* Status Selection Modal */}
+      <Modal
+        visible={showStatusPicker}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShowStatusPicker(false)}
+      >
+        <TouchableOpacity
+          className="flex-1 bg-black/50 justify-center items-center p-4"
+          activeOpacity={1}
+          onPress={() => setShowStatusPicker(false)}
+        >
+          <View className="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-xl" onStartShouldSetResponder={() => true}>
+            <View className="p-6 border-b border-gray-100">
+              <Text className="text-lg font-bold text-gray-900">Pilih Status Pekerjaan</Text>
+              {/* <Text className="text-sm text-gray-500 mt-1">Pilih status kerja Anda saat ini.</Text> */}
+            </View>
+            <ScrollView className="h-auto">
+              {statusOptions.map((option) => (
+                <TouchableOpacity
+                  key={option}
+                  className="p-4 pl-6 border-b border-gray-50 flex-row items-center justify-between active:bg-gray-50"
+                  onPress={() => {
+                    handleChange('status', option);
+                    setShowStatusPicker(false);
+                  }}
+                >
+                  <Text className={`text-base ${form.status === option ? 'font-bold text-blue-600' : 'text-gray-700'}`}>
+                    {option}
+                  </Text>
+                  {form.status === option && (
+                    <Ionicons name="checkmark-circle" size={24} color="#2563EB" />
+                  )}
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+            <TouchableOpacity 
+              className="p-4 items-center bg-gray-50"
+              onPress={() => setShowStatusPicker(false)}
+            >
+              <Text className="text-gray-600 font-semibold">Batal</Text>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
       <SafeAreaView edges={["top"]} className="bg-white">
         <View className="px-5 pt-2 pb-2 flex-row items-center justify-between">
           <TouchableOpacity onPress={() => router.back()} className="p-2 -ml-2">
@@ -391,7 +452,7 @@ export default function EditProfileScreen() {
             {/* Name */}
             <TouchableOpacity 
                 activeOpacity={0.7}
-                onPress={() => handleEditField('fullName', 'Name', form.fullName)}
+                onPress={() => handleEditField('fullName', 'Nama', form.fullName)}
                 className="flex-row items-center justify-between p-4 border-b border-gray-100"
             >
                 <Text className="text-base font-medium text-gray-900 w-24">Nama</Text>
@@ -418,7 +479,20 @@ export default function EditProfileScreen() {
                 </View>
             </TouchableOpacity>
 
-            {/* Bio */}
+            {/* Status */}
+             <TouchableOpacity 
+                activeOpacity={0.7}
+                onPress={() => setShowStatusPicker(true)}
+                className="flex-row items-center justify-between p-4"
+             >
+                <Text className="text-base font-medium text-gray-900 w-24">Status</Text>
+                <View className="flex-1 flex-row items-center justify-end">
+                    <Text className="flex-1 text-right text-gray-600 mr-2 text-base" numberOfLines={1}>
+                        {form.status || "Pilih Status"}
+                    </Text>
+                    <Ionicons name="chevron-forward" size={20} color="#C7C7CC" />
+                </View>
+            </TouchableOpacity>
             {/* <TouchableOpacity 
                 activeOpacity={0.7}
                 onPress={() => handleEditField('bio', 'Bio', form.bio)}

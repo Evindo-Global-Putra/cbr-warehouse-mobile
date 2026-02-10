@@ -23,6 +23,7 @@ export interface AuthResponse {
     username: string;
     email: string;
     fullName: string;
+    status?: string;
   };
 }
 

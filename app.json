@@ -1,11 +1,11 @@
 {
   "expo": {
     "name": "CBR Warehouse",
-    "slug": "cbr-warehouse-mobile",
+    "slug": "cbr-warehouse",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "cbr-warehouse-mobile",
+    "icon": "./assets/images/render.png",
+    "scheme": "cbr-warehouse",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -25,11 +25,9 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "CAMERA",
-        "android.permission.CAMERA",
-        "CAMERA",
         "android.permission.CAMERA"
       ],
-      "package": "com.setya_evindo.mobile"
+      "package": "com.setya_evindo.cbrwarehouse"
     },
     "web": {
       "output": "static",
@@ -67,7 +65,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "c5782b2a-baa0-4b7c-b0c3-116ff5661fcd"
+        "projectId": "d69ef69b-d3de-443b-880a-0186029fd551"
       }
     }
   }

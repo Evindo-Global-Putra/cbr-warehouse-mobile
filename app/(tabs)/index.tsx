@@ -2,6 +2,7 @@ import { PermissionModal } from "@/components/PermissionModal";
 import { SuccessModal } from "@/components/SuccessModal";
 import { useProfile } from "@/hooks/useProfile";
 import { useAuthStore } from "@/store/authStore";
+import { useLocationStore } from "@/store/locationStore";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Location from "expo-location";
@@ -27,8 +28,8 @@ export default function DashboardScreen() {
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [showNotificationPermission, setShowNotificationPermission] = useState(false);
   const [showLocationPermission, setShowLocationPermission] = useState(false);
-  const [showCameraPermission, setShowCameraPermission] = useState(false);
-  const [userLocation, setUserLocation] = useState<string>("Jakarta"); // Default fallback
+  // const [showCameraPermission, setShowCameraPermission] = useState(false);
+  const { userLocation, setUserLocation } = useLocationStore();
   const [welcomeMessage, setWelcomeMessage] = useState("Welcome back!");
 
   const { data: profileData, isLoading: isProfileLoading, refetch: refetchProfile } = useProfile();
@@ -36,7 +37,7 @@ export default function DashboardScreen() {
   // Date Formatting
   const currentDate = new Date();
   const dateOptions: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-  const formattedDate = currentDate.toLocaleDateString('en-GB', dateOptions);
+  const formattedDate = currentDate.toLocaleDateString('id-ID', dateOptions);
 
   // Show permission modals first, then welcome modal on first mount after login
   const justLoggedIn = useAuthStore((state) => state.justLoggedIn);
@@ -163,9 +164,10 @@ export default function DashboardScreen() {
             setShowNotificationPermission(true);
           } else if (!hasLocation) {
             setShowLocationPermission(true);
-          } else if (!hasCamera) {
-            setShowCameraPermission(true);
-          }
+          } 
+          // else if (!hasCamera) {
+          //   setShowCameraPermission(true);
+          // }
         } catch (error) {
           console.log("Error checking permissions:", error);
           // If error checking, show permission modals anyway
@@ -224,9 +226,9 @@ export default function DashboardScreen() {
     } catch (error) {
       console.log("Location permission error:", error);
     }
-    setTimeout(() => {
-      setShowCameraPermission(true);
-    }, 300);
+    // setTimeout(() => {
+    //   setShowCameraPermission(true);
+    // }, 300);
   };
 
   // const handleCameraPermission = async () => {
@@ -255,9 +257,9 @@ export default function DashboardScreen() {
 
   const skipLocationPermission = () => {
     setShowLocationPermission(false);
-    setTimeout(() => {
-      setShowCameraPermission(true);
-    }, 300);
+    // setTimeout(() => {
+    //   setShowCameraPermission(true);
+    // }, 300);
   };
 
   // const skipCameraPermission = () => {
@@ -276,7 +278,7 @@ export default function DashboardScreen() {
   if (isProfileLoading && !profileData) {
     return (
        <View className="flex-1 items-center justify-center bg-gray-50">
-       <Text className="text-sm text-gray-900 mb-2 font-bold">Loading...</Text>
+       <Text className="text-sm text-gray-900 mb-2 font-bold">Memuat...</Text>
         <ActivityIndicator size="large" color="#1E57E2" />
       </View>
     );
@@ -363,7 +365,7 @@ export default function DashboardScreen() {
                   style={{ opacity: blinkAnim }}
                  />
                 <Text className="text-black font-medium tracking-tight mx-2">
-                {user?.status || "On Duty"}
+                {user?.status || "Sedang Bekerja"}
                 </Text>
                 {/* 
                   Status Color Mapping:

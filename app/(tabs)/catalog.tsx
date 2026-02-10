@@ -1,6 +1,7 @@
 
 import { useCatalog } from "@/hooks/useCatalog";
 import { Product } from "@/services/catalog";
+import { useLocationStore } from "@/store/locationStore";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
@@ -19,6 +20,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const CATEGORIES = ["All", "Yamaha", "Honda", "Suzuki", "Vespa", "Kawasaki"];
 
 export default function CatalogScreen() {
+  const { userLocation } = useLocationStore();
   const { 
     data, 
     isLoading, 
@@ -56,6 +58,8 @@ export default function CatalogScreen() {
     </View>
   );
 
+
+
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top']}>
       {/* Header */}
@@ -64,11 +68,12 @@ export default function CatalogScreen() {
             <TouchableOpacity onPress={() => router.back()} className="mr-3">
                  <Ionicons name="arrow-back" size={24} color="#1F2937" />
             </TouchableOpacity>
-            <Text className="text-2xl font-bold text-gray-900">Our Catalogue</Text>
+            <Text className="text-2xl font-bold text-gray-900">Daftar Stok</Text>
         </View>
         
         <View className="bg-white border border-gray-200 rounded-full px-3 py-1 shadow-sm flex-row items-center">
-            <Text className="text-gray-700 text-xs font-bold">Jakarta</Text>
+            <Ionicons name="location-sharp" size={12} color="#EF4444" style={{ marginRight: 4 }} />
+            <Text className="text-gray-700 text-xs font-bold">{userLocation}</Text>
         </View>
       </View>
 

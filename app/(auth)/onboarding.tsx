@@ -1,65 +1,64 @@
 import { useOnboardingStore } from "@/store/onboardingStore";
-import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import {
   Dimensions,
   FlatList,
+  Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
   Text,
   TouchableOpacity,
-  View
+  View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const { width, height } = Dimensions.get("window");
 
 type OnboardingSlide = {
   id: string;
-  icon?: keyof typeof Ionicons.glyphMap;
+  image: any;
   title: string;
   description: string;
   color: string;
   bgColor: string;
-  image?: string;
 };
 
 const slides: OnboardingSlide[] = [
   {
     id: "1",
-    icon: "bicycle",
-    title: "Manage Your Inventory",
+    image: require("@/assets/images/obn1.png"),
+    title: "Kelola Stok Persediaan",
     description:
-      "Keep track of all your motorcycles in one place with ease and efficiency",
-    color: "#3B82F6",
+      "Dengan mudah lacak dan atur semua suku cadang dan aksesori motor di satu tempat.",
+    color: "#d80202e5",
     bgColor: "#EFF6FF",
-    image: "https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
   },
   {
     id: "2",
-    icon: "scan",
-    title: "Smart OCR Scanning",
+    image: require("@/assets/images/obn2.png"),
+    title: "Penerimaan Barang",
     description:
-      "Scan documents and extract information automatically with AI technology",
-    color: "#8B5CF6",
+      "Kelola pengiriman barang masuk dan update stok dengan presisi.",
+    color: "#1E57E2",
     bgColor: "#F5F3FF",
   },
   {
     id: "3",
-    icon: "images",
-    title: "Beautiful Gallery",
+    image: require("@/assets/images/obn3.png"),
+    title: "Pengiriman Barang",
     description:
-      "View and manage your motorcycle catalog with stunning visual displays",
+      "Optimalkan proses pengiriman dan pastikan barang sampai ke tujuan.",
     color: "#EC4899",
     bgColor: "#FDF2F8",
   },
   {
     id: "4",
-    icon: "rocket",
-    title: "Get Started",
+    image: require("@/assets/images/obn4.png"),
+    title: "Pengawasan Gudang",
     description:
-      "Join us and streamline your motorcycle inventory management today",
+      "Dapatkan gambaran menyeluruh operasi gudang secara langsung.",
     color: "#10B981",
     bgColor: "#ECFDF5",
   },
@@ -72,6 +71,7 @@ export default function OnboardingScreen() {
   const markOnboardingComplete = useOnboardingStore(
     (state) => state.markOnboardingComplete
   );
+  const insets = useSafeAreaInsets();
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const offsetX = event.nativeEvent.contentOffset.x;
@@ -105,81 +105,87 @@ export default function OnboardingScreen() {
   };
 
   const renderSlide = ({ item }: { item: OnboardingSlide }) => (
-    <View style={{ width }} className="flex-1 items-center justify-center px-8">
-      {/* Illustration Circle */}
-      <View
-        className="w-72 h-72 rounded-full items-center justify-center mb-12"
-        style={{ backgroundColor: item.bgColor }}
-      >
-        <View
-          className="w-48 h-48 rounded-full items-center justify-center"
-          style={{ backgroundColor: item.color + "30" }}
-        >
-          <Ionicons name={item.icon} size={80} color={item.color} />
-        </View>
+    <View style={{ width, height }} className="relative">
+      {/* Full Screen Background Image */}
+      <Image
+        source={item.image}
+        className="absolute inset-0 w-full h-full"
+        resizeMode="cover"
+      />
+
+      {/* Gradient for Text Readability */}
+      <LinearGradient
+        colors={["transparent", "rgba(0,0,0,0.8)"]}
+        className="absolute bottom-0 w-full h-[60%]"
+      />
+
+      {/* Text Container */}
+      <View style={{ marginBottom: insets.bottom + 120 }} className="absolute bottom-0 w-full px-8">
+        <Text className="text-3xl font-bold text-white text-center mb-4">
+          {item.title}
+        </Text>
+        <Text className="text-base text-gray-200 text-center leading-6">
+          {item.description}
+        </Text>
       </View>
-
-      {/* Title */}
-      <Text className="text-3xl font-bold text-gray-900 text-center mb-4 px-4">
-        {item.title}
-      </Text>
-
-      {/* Description */}
-      <Text className="text-base text-gray-600 text-center leading-6 px-6">
-        {item.description}
-      </Text>
     </View>
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-[#EFF6FF]">
-      {/* Top Navigation */}
-      <View className="flex-row justify-between items-center px-6 py-4 rounded-t-2xl">
+    <View className="flex-1 bg-black">
+      {/* Slides */}
+      <FlatList
+        ref={flatListRef}
+        data={slides}
+        renderItem={renderSlide}
+        keyExtractor={(item) => item.id}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+      />
+
+      {/* Top Navigation Overlay */}
+      <View 
+        style={{ top: insets.top + 10 }} 
+        className="absolute left-0 right-0 flex-row justify-between items-center px-6"
+      >
         {/* Back Button */}
         <TouchableOpacity
           onPress={handleBack}
-          className="w-10 h-10 items-center justify-center"
+          className="w-10 h-10"
+          style={{ opacity: currentIndex === 0 ? 0 : 1 }}
           disabled={currentIndex === 0}
         >
-          {currentIndex > 0 && (
-            <Ionicons name="arrow-back" size={24} color="#1F2937" />
-          )}
+          {/* <Ionicons name="arrow-back" size={24} color="white" /> */}
         </TouchableOpacity>
 
         {/* Skip Button */}
-        <TouchableOpacity onPress={handleSkip} className="px-4 py-2">
-          <Text className="text-gray-700 font-medium text-base">Skip</Text>
+        <TouchableOpacity 
+          onPress={handleSkip} 
+          className="px-4 py-2 rounded-full bg-white/20"
+        >
+          <Text className="text-white font-medium text-base">Lewati</Text>
         </TouchableOpacity>
       </View>
 
-      {/* Slides */}
-      <View className="flex-1">
-        <FlatList
-          ref={flatListRef}
-          data={slides}
-          renderItem={renderSlide}
-          keyExtractor={(item) => item.id}
-          horizontal
-          pagingEnabled
-          showsHorizontalScrollIndicator={false}
-          onScroll={handleScroll}
-          scrollEventThrottle={16}
-        />
-      </View>
-
-      {/* Bottom Section */}
-      <View className="px-8 pb-8">
+      {/* Bottom Controls Overlay */}
+      <View 
+        style={{ bottom: insets.bottom + 20 }} 
+        className="absolute left-0 right-0 px-8 flex-row justify-between items-center"
+      >
         {/* Pagination Dots */}
-        <View className="flex-row justify-center items-center mb-8">
+        <View className="flex-row items-center">
           {slides.map((slide, index) => (
             <View
               key={index}
-              className="mx-1.5 rounded-full transition-all"
+              className="mx-1 rounded-full"
               style={{
-                width: index === currentIndex ? 32 : 8,
+                width: index === currentIndex ? 24 : 8,
                 height: 8,
                 backgroundColor:
-                  index === currentIndex ? slides[currentIndex].color : "#D1D5DB",
+                  index === currentIndex ? slides[currentIndex].color : "rgba(255,255,255,0.3)",
               }}
             />
           ))}
@@ -188,18 +194,21 @@ export default function OnboardingScreen() {
         {/* Next Button */}
         <TouchableOpacity
           onPress={handleNext}
-          className="rounded-full items-center justify-center shadow-lg"
+          className={`${
+            currentIndex === slides.length - 1 ? "px-8" : "px-4"
+          } h-12 rounded-full items-center justify-center shadow-lg`}
           style={{
             backgroundColor: slides[currentIndex].color,
-            width: 64,
-            height: 64,
-            alignSelf: "flex-end",
           }}
           activeOpacity={0.8}
         >
-          <Ionicons name="arrow-forward" size={28} color="white" />
+          {currentIndex === slides.length - 1 ? (
+            <Text className="text-white font-bold text-base">Selesai</Text>
+          ) : (
+             <Text className="text-white font-bold text-base">Selanjutnya</Text>
+          )}
         </TouchableOpacity>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
