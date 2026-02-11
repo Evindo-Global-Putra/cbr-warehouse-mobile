@@ -5,7 +5,9 @@ import { FormPhotoStep } from "@/components/FormPhotoStep";
 import { ReportModal } from "@/components/ReportModal";
 import { SelectionModal } from "@/components/SelectionModal";
 import { useEntryGudangFormOptions } from "@/hooks/useEntryGudang";
-import { EntryGudangItem, submitEntryGudang } from "@/services/entryGudang";
+import { EntryGudangItem } from "@/lib/types/entryGudang";
+import { FormData, Step } from '@/lib/types/formData';
+import { submitEntryGudang } from "@/services/entryGudang";
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -25,23 +27,6 @@ import {
 import QRCode from 'react-native-qrcode-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCameraPermission } from 'react-native-vision-camera';
-
-type Step = 1 | 2 | 3 | 4 | 5 | 6 | 7;
-
-interface FormData {
-  id:string;
-  suratJalan: string;
-  noKendaraan: string;
-  frontPhoto: string | null;
-  tipeMotor: string;
-  warna: string;
-  framePhoto: string | null;
-  noRangka: string;
-  enginePhoto: string | null;
-  noMesin: string;
-  barcodePhoto: string | null;
-  printer: string;
-}
 
 export default function EntryGudangScreen() {
   const [step, setStep] = useState<Step>(1);
@@ -85,17 +70,9 @@ export default function EntryGudangScreen() {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-
-  // Accumulated entries state
   const [accumulatedEntries, setAccumulatedEntries] = useState<EntryGudangItem[]>([]);
-  
-  // Confirmation modal state (for "Konfirmasi" button on step 6)
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
-
-  // Report modal state (for "Laporkan" button on step 6)
   const [reportModalVisible, setReportModalVisible] = useState(false);
-
-  // Form options are loaded but fields remain empty until user selects
 
   const getModalOptions = () => {
     if (!formOptions) return [];
@@ -104,7 +81,7 @@ export default function EntryGudangScreen() {
       // case "suratJalan": return formOptions.suratJalan.map(item => item.code);
       // case "tipeMotor": return formOptions.tipeMotor.map(item => item.name);
       // case "warna": return formOptions.warna.map(item => item.name);
-      case "printer": return formOptions.printer.map(item => item.name);
+      case "printer": return formOptions.printer.map((item: { name: string }) => item.name);
       default: return [];
     }
   };

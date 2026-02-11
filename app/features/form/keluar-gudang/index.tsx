@@ -5,7 +5,8 @@ import { ReportModal } from "@/components/ReportModal";
 import { ScannerModal } from "@/components/ScannerModal";
 import { SelectionModal } from "@/components/SelectionModal";
 import { useKeluarGudangFormOptions } from "@/hooks/useKeluarGudang";
-import { KeluarGudangItem, KeluarGudangSubmitData, submitKeluarGudang } from "@/services/keluarGudang";
+import { FormDataKeluarGudang, KeluarGudangItem, KeluarGudangSubmitData, ScannedItemKeluarGudang, StepKeluarGudang } from "@/lib/types/keluarGudang";
+import { submitKeluarGudang } from "@/services/keluarGudang";
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from 'expo-router';
@@ -24,22 +25,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCameraPermission } from 'react-native-vision-camera';
-type Step = 1 | 2 | 3;
 
-interface ScannedItem {
-  tipeMotor: string;
-  warna: string;
-  noRangka: string;
-  noMesin: string;
-}
-
-interface FormData {
-  alasanPemindahan: string;
-  lokasiPindah: string;
-  items: ScannedItem[];
-}
-
-const parseQRCodeData = (data: string): Partial<ScannedItem> | null => {
+const parseQRCodeData = (data: string): Partial<ScannedItemKeluarGudang> | null => {
   try {
     const lines = data.split('\n');
     const result: any = {};
@@ -62,19 +49,19 @@ const parseQRCodeData = (data: string): Partial<ScannedItem> | null => {
 };
 
 export default function KeluarGudangScreen() {
-  const [step, setStep] = useState<Step>(1);
-  const [activePicker, setActivePicker] = useState<keyof FormData | null>(null);
+  const [step, setStep] = useState<StepKeluarGudang>(1);
+  const [activePicker, setActivePicker] = useState<keyof FormDataKeluarGudang | null>(null);
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
   const { hasPermission, requestPermission } = useCameraPermission();
   // Data State
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<FormDataKeluarGudang>({
     alasanPemindahan: "",
     lokasiPindah: "",
     items: [],
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [scannedItems, setScannedItems] = useState<ScannedItem[]>([]);
-  const [currentScannedItem, setCurrentScannedItem] = useState<ScannedItem | null>(null);
+  const [scannedItems, setScannedItems] = useState<ScannedItemKeluarGudang[]>([]);
+  const [currentScannedItem, setCurrentScannedItem] = useState<ScannedItemKeluarGudang | null>(null);
   const [hasScanned, setHasScanned] = useState(false);
 
   // Scanner State
@@ -102,8 +89,8 @@ export default function KeluarGudangScreen() {
     if (!formOptions) return [];
     
     switch (activePicker) {
-      case "alasanPemindahan": return formOptions.alasanPemindahan.map(item => item.name); // Using name for display/value for now
-      case "lokasiPindah": return formOptions.lokasiPindah.map(item => item.name);
+      case "alasanPemindahan": return formOptions.alasanPemindahan.map((item:{ name: string }) => item.name); // Using name for display/value for now
+      case "lokasiPindah": return formOptions.lokasiPindah.map((item:{ name: string }) => item.name);
       default: return [];
     }
   };
@@ -125,7 +112,7 @@ export default function KeluarGudangScreen() {
     }
   };
 
-  const validateStep = (currentStep: Step): boolean => {
+  const validateStep = (currentStep: StepKeluarGudang): boolean => {
     const newErrors: Record<string, string> = {};
     let isValid = true;
 
@@ -171,7 +158,7 @@ export default function KeluarGudangScreen() {
         setStep(1); // Go back to Step 1
       }
     } else if (step < 3) {
-      setStep((prev) => (prev + 1) as Step);
+      setStep((prev) => (prev + 1) as StepKeluarGudang);
     } else {
         handleSubmit();
     }
@@ -192,7 +179,7 @@ export default function KeluarGudangScreen() {
     console.log(parsedData,"parsedData");
     console.log(code,"codeeee");
     if (parsedData) {
-        const newItem: ScannedItem = {
+        const newItem: ScannedItemKeluarGudang = {
             tipeMotor: parsedData.tipeMotor!,
             warna: parsedData.warna!,
             noRangka: parsedData.noRangka!,
@@ -230,7 +217,7 @@ export default function KeluarGudangScreen() {
     setScannerVisible(true);
   };          
   const navBack = () => {
-    if (step > 1) setStep((prev) => (prev - 1) as Step);
+    if (step > 1) setStep((prev) => (prev - 1) as StepKeluarGudang);
     else {
       router.back();
     }
@@ -276,7 +263,7 @@ export default function KeluarGudangScreen() {
 
   const renderSelectionInput = (
     label: string,
-    key: Exclude<keyof FormData, "items">,
+    key: Exclude<keyof FormDataKeluarGudang, "items">,
   ) => {
     const value = formData[key];
     const hasValue = value && value !== "";

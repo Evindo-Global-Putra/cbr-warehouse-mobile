@@ -493,73 +493,7 @@ export default function EditProfileScreen() {
                     <Ionicons name="chevron-forward" size={20} color="#C7C7CC" />
                 </View>
             </TouchableOpacity>
-            {/* <TouchableOpacity 
-                activeOpacity={0.7}
-                onPress={() => handleEditField('bio', 'Bio', form.bio)}
-                className="flex-row items-center justify-between p-4 border-b border-gray-100"
-            >
-                <Text className="text-base font-medium text-gray-900 w-24">Bio</Text>
-                <View className="flex-1 flex-row items-center justify-end">
-                    <Text className="flex-1 text-right text-gray-600 mr-2 text-base" numberOfLines={1}>
-                         {form.bio ? form.bio.replace(/\n/g, " ") : "Add Bio"}
-                    </Text>
-                    <Ionicons name="chevron-forward" size={20} color="#C7C7CC" />
-                </View>
-            </TouchableOpacity> */}
-
-               {/* Email */}
-            {/* <TouchableOpacity 
-                activeOpacity={0.7}
-                onPress={() => handleEditField('email', 'Email', form.email, 'email-address')}
-                className="flex-row items-center justify-between p-4 border-b border-gray-100"
-            >
-                <Text className="text-base font-medium text-gray-900 w-24">Email</Text>
-                <View className="flex-1 flex-row items-center justify-end">
-                    <Text className="flex-1 text-right text-gray-600 mr-2 text-base" numberOfLines={1}>
-                         {form.email || "Email"}
-                    </Text>
-                    <Ionicons name="chevron-forward" size={20} color="#C7C7CC" />
-                </View>
-            </TouchableOpacity> */}
-
-             {/* Phone */}
-             {/* <View className="flex-row items-center justify-between p-4 border-b border-gray-100">
-                <Text className="text-base font-medium text-gray-900 w-24">Phone</Text>
-                <View className="flex-1 flex-row items-center justify-end">
-                    <TouchableOpacity 
-                        onPress={() => setShowCountryPicker(true)}
-                        className="mr-2"
-                    >
-                         <Text className="text-base text-gray-600">{countryCode}</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity 
-                        className="flex-1"
-                        onPress={() => handleEditField('phone', 'Phone', form.phone, 'phone-pad')}
-                    >
-                         <Text className="text-right text-gray-600 mr-2 text-base" numberOfLines={1}>
-                            {form.phone || "Phone Number"}
-                        </Text>
-                    </TouchableOpacity>
-                    <Ionicons name="chevron-forward" size={20} color="#C7C7CC" />
-                </View>
-            </View> */}
-
-            {/* Website */}
-            {/* <TouchableOpacity 
-                activeOpacity={0.7}
-                onPress={() => handleEditField('website', 'Website', form.website, 'url')}
-                className="flex-row items-center justify-between p-4"
-            >
-                <Text className="text-base font-medium text-gray-900 w-24">Website</Text>
-                <View className="flex-1 flex-row items-center justify-end">
-                    <Text className="flex-1 text-right text-gray-600 mr-2 text-base" numberOfLines={1}>
-                        {form.website || "Add Website"}
-                    </Text>
-                    <Ionicons name="chevron-forward" size={20} color="#C7C7CC" />
-                </View>
-            </TouchableOpacity> */}
           </View>
-
 
              {/* Save Button */}
              <View className="px-4">

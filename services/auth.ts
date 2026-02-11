@@ -1,31 +1,7 @@
+import { AuthResponse, ForgotPasswordCredentials, LoginCredentials, RegisterCredentials } from "@/lib/types/auth";
 import { api } from "./api";
 
-export interface LoginCredentials {
-  username: string;
-  password: string;
-}
-
-export interface RegisterCredentials {
-  username: string;
-  email: string;
-  password: string;
-  fullName: string;
-}
-
-export interface ForgotPasswordCredentials {
-  email: string;
-}
-
-export interface AuthResponse {
-  token: string;
-  user: {
-    id: string;
-    username: string;
-    email: string;
-    fullName: string;
-    status?: string;
-  };
-}
+export type { AuthResponse, ForgotPasswordCredentials, LoginCredentials, RegisterCredentials };
 
 export const authAPI = {
   async login(credentials: LoginCredentials): Promise<AuthResponse> {
@@ -55,7 +31,6 @@ export const authAPI = {
   },
 
   async logout(): Promise<void> {
-    // Optionally call API to invalidate token
     // await api.post('/auth/logout');
   },
 

@@ -550,7 +550,7 @@ export default function DashboardScreen() {
              {/* Travel Permit */}
              <TouchableOpacity 
                className="w-[48%] border border-gray-200 rounded-2xl p-4 aspect-[1.1] justify-between"
-                onPress={() => router.push("/(tabs)")}
+                onPress={() => router.push("/features/warehouse" as any)}
              >
                <View className="items-center justify-center flex-1">
                 {/* <MaterialIcons name="warehouse" size={72} color="#343547ff" /> */}

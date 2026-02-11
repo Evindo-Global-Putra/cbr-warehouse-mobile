@@ -27,7 +27,12 @@
         "CAMERA",
         "android.permission.CAMERA"
       ],
-      "package": "com.setya_evindo.cbrwarehouse"
+      "package": "com.setya_evindo.cbrwarehouse",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBXTyvM5JYzvJiYJ2ZFMrSgJfwG3fdYkIU"
+        }
+      }
     },
     "web": {
       "output": "static",

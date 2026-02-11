@@ -3,7 +3,8 @@ import { ConfirmModal } from "@/components/ConfirmModal";
 import { ScannerModal } from "@/components/ScannerModal";
 import { SelectionModal } from "@/components/SelectionModal";
 import { useLoadingGudangFormOptions } from "@/hooks/useLoadingGudang";
-import { LoadingGudangItem, LoadingGudangSubmitData, ScannedItem, submitLoadingGudang } from "@/services/loadingGudang";
+import { FormDataLoadingGudang, LoadingGudangItem, LoadingGudangSubmitData, ScannedItem, StepLoadingGudang } from "@/lib/types/loadingGudang";
+import { submitLoadingGudang } from "@/services/loadingGudang";
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from 'expo-router';
@@ -22,18 +23,6 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCameraPermission } from 'react-native-vision-camera';
-
-type Step = 1 | 2 | 3 | 4;
-
-interface FormData {
-  purchaseOrder: string;
-  noContainer: string;
-  noSeal: string;
-  noKendaraanAngkut: string;
-  loadingPhoto: string | null;
-  noShipment: string;
-  totalItems: string;
-}
 
 const parseQRCodeData = (data: string): Partial<ScannedItem> | null => {
   try {
@@ -62,8 +51,8 @@ const parseQRCodeData = (data: string): Partial<ScannedItem> | null => {
 };
 
 export default function LoadingGudangScreen() {
-  const [step, setStep] = useState<Step>(1);
-  const [activePicker, setActivePicker] = useState<keyof FormData | null>(null);
+  const [step, setStep] = useState<StepLoadingGudang>(1);
+  const [activePicker, setActivePicker] = useState<keyof FormDataLoadingGudang | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
     
   // Fetch form options from API with fallback to default data
@@ -90,7 +79,7 @@ export default function LoadingGudangScreen() {
 
    const [confirmModalVisible, setConfirmModalVisible] = useState(false);
 
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<FormDataLoadingGudang>({
     purchaseOrder: "",
     noContainer: "",
     noSeal: "",
@@ -108,7 +97,7 @@ export default function LoadingGudangScreen() {
     if (!formOptions) return [];
     
     switch (activePicker) {
-      case "purchaseOrder": return formOptions.purchaseOrder.map(item => item.code);
+      case "purchaseOrder": return formOptions.purchaseOrder.map((item: { code: string }) => item.code);
       default: return [];
     }
   };
@@ -194,7 +183,7 @@ export default function LoadingGudangScreen() {
         }
     };
 
-  const validateStep = (currentStep: Step): boolean => {
+  const validateStep = (currentStep: StepLoadingGudang): boolean => {
       const newErrors: Record<string, string> = {};
     let isValid = true;
 
@@ -247,7 +236,7 @@ export default function LoadingGudangScreen() {
              setStep(3);
         }
     } else if (step < 4) {
-        setStep((prev) => (prev + 1) as Step);
+        setStep((prev) => (prev + 1) as StepLoadingGudang);
     } else {
         // Handle Finish
         router.push("/(tabs)");
@@ -260,7 +249,7 @@ export default function LoadingGudangScreen() {
   };
 
   const navBack = () => {
-    if (step > 1) setStep((prev) => (prev - 1) as Step);
+    if (step > 1) setStep((prev) => (prev - 1) as StepLoadingGudang);
     else {
       // Navigate back and refresh
       router.back();
@@ -276,7 +265,7 @@ export default function LoadingGudangScreen() {
 
   const renderSelectionInput = (
     label: string,
-    key: Exclude<keyof FormData, "items">,
+    key: Exclude<keyof FormDataLoadingGudang, "items">,
   ) => {
     const value = formData[key];
     const hasValue = value && value !== "";

@@ -1,5 +1,5 @@
 import { useMenuServices } from '@/hooks/useMenuServices';
-import { DEFAULT_MENU_ITEMS } from '@/services/menu';
+import { DEFAULT_MENU_ITEMS } from '@/lib/types/menu';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';

@@ -1,17 +1,5 @@
+import { UserProfile } from "@/lib/types/profile";
 import { api } from "./api";
-
-export interface UserProfile {
-  id: string;
-  fullName: string;
-  role: string;
-  email: string;
-  phone: string;
-  website: string;
-  bio?: string;
-  position?: string;
-  avatar?: string;
-  status?: string;
-}
 
 export const profileAPI = {
   async getProfile(): Promise<UserProfile> {

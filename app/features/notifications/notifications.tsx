@@ -1,33 +1,13 @@
+import { DUMMY_NOTIFICATIONS } from "@/lib/types/notifications";
 import { Ionicons } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import React, { useState } from "react";
 import {
-  Dimensions,
   FlatList,
   Text,
   TouchableOpacity,
   View
 } from "react-native";
-
-const { width } = Dimensions.get("window");
-
-// Dummy Data
-const DUMMY_NOTIFICATIONS = [
-  {
-    id: "1",
-    title: "Vista rewards club...",
-    description: "Earn Points without making a purchase\nComplete your first mission today!",
-    date: "Dec 16, 2023",
-    unread: true,
-  },
-  {
-    id: "2",
-    title: "The Vista rewards cl...",
-    description: "Keep paying with Vista to boost your\npoints and unlock rewards. It's as simple\nas that.",
-    date: "Dec 12, 2023",
-    unread: true,
-  },
-];
 
 export default function NotificationScreen() {
   // Toggle this to test empty state vs populated state

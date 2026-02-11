@@ -64,8 +64,8 @@ export default function NoticeGudangScreen() {
     if (!formOptions) return [];
     
     switch (activePicker) {
-      case "noSuratJalan": return formOptions.suratJalan.map(item => item.name);
-      case "permasalahan": return formOptions.permasalahan.map(item => item.name);
+      case "noSuratJalan": return formOptions.suratJalan.map((item: { name: string }) => item.name);
+      case "permasalahan": return formOptions.permasalahan.map((item: { name: string }) => item.name);
       default: return [];
     }
   };
@@ -156,12 +156,9 @@ export default function NoticeGudangScreen() {
     );
   }, [formData, errors]);
 
-
-
   const navBack = () => {
     router.back();
   };
-
 
   // Helper to render selection input (looks like TextInput but opens modal)
   const renderSelectionInput = (

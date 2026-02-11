@@ -1,6 +1,6 @@
 
 import { useCatalog } from "@/hooks/useCatalog";
-import { Product } from "@/services/catalog";
+import { Product } from "@/lib/types/catalog";
 import { useLocationStore } from "@/store/locationStore";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -129,7 +129,7 @@ export default function CatalogScreen() {
           <FlatList
             data={products}
             renderItem={renderProductItem}
-            keyExtractor={(item) => item.id}
+            keyExtractor={(item: Product) => item.id}
             numColumns={2}
             contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 100 }}
             showsVerticalScrollIndicator={false}
@@ -146,7 +146,7 @@ export default function CatalogScreen() {
                 <View className="flex-row justify-center items-center py-6 gap-4">
                     <TouchableOpacity 
                         disabled={page <= 1}
-                        onPress={() => setPage(p => Math.max(1, p - 1))}
+                        onPress={() => setPage((p: number) => Math.max(1, p - 1))}
                         className={page <= 1 ? "opacity-30" : "opacity-100"}
                     >
                         <Ionicons name="chevron-back" size={20} color="#000" />
@@ -154,7 +154,7 @@ export default function CatalogScreen() {
                     <Text className="text-gray-900 font-bold">{page} .. {meta.last_page}</Text>
                     <TouchableOpacity 
                          disabled={page >= meta.last_page}
-                         onPress={() => setPage(p => p + 1)}
+                         onPress={() => setPage((p: number) => p + 1)}
                          className={page >= meta.last_page ? "opacity-30" : "opacity-100"}
                     >
                         <Ionicons name="chevron-forward" size={20} color="#000" />

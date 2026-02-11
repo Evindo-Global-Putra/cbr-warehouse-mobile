@@ -50,7 +50,9 @@ export default function RootLayout() {
           <Stack.Screen name="features/form/purchase-order/index" options={{ headerShown: false }} />
           <Stack.Screen name="features/form/surat-jalan/index" options={{ headerShown: false }} />
           <Stack.Screen name="features/stok-gudang/index" options={{ headerShown: false }} />
-           <Stack.Screen name="features/form/loading-gudang/index" options={{ headerShown: false }} />
+          <Stack.Screen name="features/form/loading-gudang/index" options={{ headerShown: false }} />
+          <Stack.Screen name="features/warehouse/index" options={{ headerShown: false }} />
+           <Stack.Screen name="features/warehouse/detail" options={{ headerShown: false }} />
         </Stack>
         <StatusBar style="auto" />
       </ThemeProvider>
